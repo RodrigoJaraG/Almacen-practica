@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Almacén de práctica</title>
-<meta name="claude:search" content="Videollamada de práctica con un almacenero animado de un almacén de barrio. El jugador contesta la llamada, saluda, señala un producto, pide con frases, el micrófono o el teclado, paga con monedas y billetes en pesos y se despide; el vendedor responde con IA y voz. Seis niveles graduales, pausa, repaso de la conversación y panel para adultos.">
+<meta name="claude:search" content="Videollamada de práctica con un almacenero animado de un almacén de barrio. El jugador entra al almacén, saluda, señala un producto, pide con frases, el micrófono o el teclado, paga con monedas y billetes en pesos y se despide; el vendedor responde con IA y voz. Seis niveles graduales, pausa, repaso de la conversación y panel para adultos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap">
 <style>
@@ -90,12 +90,13 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
 .cardp .big{font:800 clamp(28px,8vw,42px)/1.1 "Baloo 2",sans-serif;margin:10px 0 14px;text-wrap:balance}
 .cardp .sec{border-color:#d9cdb2;color:#1d2a2a}
 #start{background:radial-gradient(circle at 50% 30%,#23524e,#0f1f1e 70%);text-align:center;align-content:center;gap:6px}
-.avatar{width:150px;height:150px;border-radius:50%;background:#edc96d;margin:0 auto 10px;overflow:hidden;animation:ring 1.6s ease-in-out infinite}
-@keyframes ring{50%{box-shadow:0 0 0 18px rgba(47,179,107,.25)}}
+.front{width:min(340px,86vw);margin:0 auto 14px;display:block;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
+.front .door{transform-origin:139px 78px;transition:transform .5s ease}
+#start.going .front .door{transform:scaleX(.25)}
 #start h1{font:800 32px/1.05 "Baloo 2",sans-serif;margin:0}
 #start p{margin:4px 0;color:var(--soft)}
-.answer{width:84px;height:84px;border-radius:50%;background:var(--green);border:0;margin:22px auto 4px;display:grid;place-items:center}
-.answer svg{width:38px;height:38px}
+.answer{background:var(--green);color:#fff;border:0;border-radius:999px;min-height:58px;padding:0 30px;margin:18px auto 4px;display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.answer svg{width:26px;height:26px}
 #start .gear{position:absolute;top:12px;right:12px}
 .breath{width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#8fd0c4,#2f8a83);margin:16px auto;animation:br 8s ease-in-out infinite}
 @keyframes br{50%{transform:scale(1.35)}}
@@ -120,7 +121,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
 audio{width:100%;margin-top:6px}
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#f4efe6;color:#0f1f1e;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9;width:max-content;max-width:90vw}
 .toast.on{opacity:1}
-@media(prefers-reduced-motion:reduce){#vend.speaking .mo,.breath,.avatar,.dots span{animation:none}#vend.speaking .mo{opacity:1}.gear.hold::after{transition:none}}
+@media(prefers-reduced-motion:reduce){#vend.speaking .mo,.breath,.dots span{animation:none}.front .door{transition:none}#vend.speaking .mo{opacity:1}.gear.hold::after{transition:none}}
 </style>
 </head>
 <body>
@@ -174,18 +175,31 @@ audio{width:100%;margin-top:6px}
     <button class="cb" id="bKey" aria-label="Escribir"><svg viewBox="0 0 24 24" fill="none" stroke="#f4efe6" stroke-width="2"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h1M10 10h1M14 10h1M18 10h0M7 14h10"/></svg><small>Escribir</small></button>
     <button class="cb mic" id="bMic" aria-label="Hablar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><small id="micLbl">Hablar</small></button>
     <button class="cb" id="bRep" aria-label="Escuchar otra vez"><svg viewBox="0 0 24 24" fill="none" stroke="#f4efe6" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg><small>Repetir</small></button>
-    <button class="cb end" id="bEnd" aria-label="Colgar"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 14c5-5 13-5 18 0l-2.5 2.5-3-1.5v-2.5a10 10 0 0 0-5 0V15l-3 1.5z"/></svg><small>Colgar</small></button>
+    <button class="cb end" id="bEnd" aria-label="Salir del almacén"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 14c5-5 13-5 18 0l-2.5 2.5-3-1.5v-2.5a10 10 0 0 0-5 0V15l-3 1.5z"/></svg><small>Salir</small></button>
   </nav>
 </div>
 
 <div class="ov on" id="start">
   <button class="gear" data-gear aria-label="Panel para adultos: mantener presionado"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button>
-  <div class="avatar"><svg viewBox="160 72 80 80"><use href="#face" x="160" y="70" width="80" height="80"/></svg></div>
-  <h1 id="stTitle">Don Luis te está llamando</h1>
+  <svg class="front" viewBox="0 0 220 150" role="img" aria-label="Fachada del almacén del barrio">
+    <rect x="0" y="134" width="220" height="16" rx="3" fill="#8d9a98"/><rect x="0" y="134" width="220" height="3" fill="#b7c2c0"/>
+    <rect x="14" y="20" width="192" height="116" fill="#2f8a83"/><rect x="14" y="20" width="192" height="6" fill="#5fb7ae"/>
+    <rect x="40" y="6" width="140" height="26" rx="4" fill="#fdf6e6"/><text x="110" y="25" text-anchor="middle" fill="#23706b" font-family="'Baloo 2',sans-serif" font-size="17" font-weight="800">Almacén</text>
+    <g><path d="M14 40h192l-8 16H22z" fill="#e2654d"/><path d="M38 40l-4 16h16l4-16zM86 40l-2 16h16l2-16zM134 40v16h16v-16zM182 40l2 16h14l-6-16z" fill="#fdf6e6"/></g>
+    <rect x="26" y="64" width="86" height="58" rx="3" fill="#f7df9b" stroke="#1d5a56" stroke-width="4"/>
+    <rect x="30" y="84" width="78" height="3" fill="#8a5a2b"/><rect x="30" y="104" width="78" height="3" fill="#8a5a2b"/>
+    <use href="#p-leche" x="32" y="66" width="18" height="18"/><use href="#p-jugo" x="52" y="66" width="18" height="18"/><use href="#p-bebida" x="72" y="66" width="18" height="18"/><use href="#p-pan" x="88" y="68" width="18" height="18"/>
+    <use href="#p-galletas" x="34" y="88" width="18" height="18"/><use href="#p-huevos" x="56" y="88" width="18" height="18"/><use href="#p-chicle" x="80" y="88" width="16" height="16"/>
+    <g transform="translate(36,108) rotate(-4)"><rect width="34" height="12" fill="#ead3a6"/><text x="17" y="9.5" text-anchor="middle" fill="#b3261e" font-family="'Baloo 2',sans-serif" font-size="8" font-weight="800">Hay pan</text></g>
+    <rect x="126" y="62" width="64" height="74" fill="#163f3c"/><rect x="130" y="66" width="56" height="70" fill="#f7df9b" opacity=".85"/>
+    <rect class="door" x="130" y="66" width="56" height="70" fill="#c98a4b"/><rect class="door" x="136" y="72" width="44" height="26" rx="2" fill="#f7df9b" opacity=".7"/>
+    <circle cx="174" cy="104" r="3" fill="#ffd36b"/>
+    <rect x="132" y="128" width="52" height="6" fill="#6f4a27"/>
+  </svg>
+  <h1 id="stTitle">Ir al almacén de Don Luis</h1>
   <p id="stShop">Almacén La Esquina</p>
   <p id="stLvl"></p>
-  <button class="answer" id="bAnswer" aria-label="Contestar"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></button>
-  <p>Contestar</p>
+  <button class="answer" id="bAnswer"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4h11v17M15 6h4v15M2 21h20"/><circle cx="12" cy="13" r=".8" fill="#fff"/></svg>Entrar al almacén</button>
   <p class="note" id="stNote"></p>
 </div>
 <div class="ov" id="cardOv"><div class="panel cardp" id="cardP"></div></div>
@@ -213,7 +227,7 @@ const PROD=[
  {id:'huevos',nombre:'Huevos (6)',frase:'media docena de huevos',k:['huevo']}];
 const PRECIO={pan:800,leche:1200,jugo:500,galletas:900,chicle:200,bebida:1000,huevos:1600};
 const NIV=[
- {t:'Mirar',d:'Tomás contesta la llamada y tú miras y escuchas.'},
+ {t:'Mirar',d:'Tomás va al almacén y tú miras y escuchas.'},
  {t:'Tocar frases',d:'Tocas la frase que quieres decir, o la escribes.'},
  {t:'Bajito',d:'Eliges una frase y la dices bajito, o usas el micrófono.'},
  {t:'En voz alta',d:'Usas el micrófono o dices la frase en voz alta a tu adulto.'},
@@ -282,7 +296,7 @@ async function vSay(t){lastV=t;S&&S.hist.push({who:'v',text:t});$('#capWho').tex
 function thinking(){$('#capWho').textContent=cfg.vendedor;$('#cap').innerHTML='<span class="dots" aria-label="Pensando"><span></span><span></span><span></span></span>'}
 const setCounter=()=>{$('#counter').innerHTML=(S?.items||[]).map((p,i)=>`<use href="#p-${p.id}" x="${150+i*22}" y="136" width="40" height="40"/>`).join('')};
 
-function startInfo(){$('#stTitle').textContent=`${cfg.vendedor} te está llamando`;$('#stShop').textContent=cfg.tienda;const n=NIV[cfg.nivel-1];$('#stLvl').textContent=`Nivel ${cfg.nivel}: ${n.t}`;
+function startInfo(){$('#stTitle').textContent=`Ir al almacén de ${cfg.vendedor}`;$('#stShop').textContent=cfg.tienda;const n=NIV[cfg.nivel-1];$('#stLvl').textContent=`Nivel ${cfg.nivel}: ${n.t}`;
  $('#vName').textContent=cfg.vendedor;$('#sName').textContent=cfg.tienda;$('#kbName').textContent=cfg.vendedor;
  $('#stNote').textContent=(remote()&&cfg.ia?'Don Luis conversa con IA (servidor propio).':AI&&cfg.ia?'Don Luis conversa con IA.':'Don Luis usa frases preparadas.')+(D?' Micrófono disponible.':'')}
 
@@ -449,7 +463,7 @@ async function answer(){
  await vSay(`¡Hola! Bienvenido al ${cfg.tienda}. ¿Cómo estás?`);
  busy=false;controls();tools();
 }
-$('#bAnswer').onclick=answer;
+$('#bAnswer').onclick=()=>{if($('#start').classList.contains('going'))return;$('#start').classList.add('going');setTimeout(()=>{$('#start').classList.remove('going');answer()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:550)};
 
 async function endCall(done){
  if(!S)return;const s=S;S=null;busy=false;clearInterval(timer);
@@ -459,13 +473,13 @@ async function endCall(done){
  log.unshift({fecha:new Date().toLocaleString('es-CL'),nivel:s.nivel,producto:s.items.length?s.items.map(p=>p.nombre).join(', '):'—',completo:done,dur,voz:(c.voz||0)+(c['voz-adulto']||0),bajito:c.bajito||0,tarjeta:c.tarjeta||0,escrito:c.escrito||0,pausas:s.pausas,bajadas:s.bajadas,ia:!!(AI&&cfg.ia)});
  log=log.slice(0,100);save();
  const mins=dur>=60?`${Math.floor(dur/60)} min ${dur%60} s`:`${dur} s`;
- $('#revP').innerHTML=`<h2>${done?'¡Compra lista!':'Llamada terminada'}</h2>
-  <p>${done?`Compraste ${esc(lista(s.items))} por ${fmt(s.items.reduce((a,p)=>a+p.precio,0))}.${s.vuelto?` Te dieron ${fmt(s.vuelto)} de vuelto.`:''}`:'Bien por intentarlo. Cada llamada cuenta.'}</p>
+ $('#revP').innerHTML=`<h2>${done?'¡Compra lista!':'Saliste del almacén'}</h2>
+  <p>${done?`Compraste ${esc(lista(s.items))} por ${fmt(s.items.reduce((a,p)=>a+p.precio,0))}.${s.vuelto?` Te dieron ${fmt(s.vuelto)} de vuelto.`:''}`:'Bien por intentarlo. Cada visita cuenta.'}</p>
   ${s.bajadas.length?'<p class="hint">Usaste una forma más fácil cuando la necesitaste. Eso también es avanzar.</p>':''}
-  <div class="stats"><div><b>${mins}</b>de llamada</div><div><b>${(c.voz||0)+(c['voz-adulto']||0)}</b>en voz alta</div><div><b>${c.bajito||0}</b>bajito</div><div><b>${(c.tarjeta||0)+(c.escrito||0)}</b>tocadas o escritas</div></div>
+  <div class="stats"><div><b>${mins}</b>en el almacén</div><div><b>${(c.voz||0)+(c['voz-adulto']||0)}</b>en voz alta</div><div><b>${c.bajito||0}</b>bajito</div><div><b>${(c.tarjeta||0)+(c.escrito||0)}</b>tocadas o escritas</div></div>
   ${REC.url?`<h3>Tu grabación</h3><audio controls src="${REC.url}"></audio>`:''}
   <h3>Repaso de la conversación</h3><ul class="tr">${s.hist.map((h,i)=>`<li><div><b>${h.who==='v'?esc(cfg.vendedor):s.nivel===1?'Tomás':'Tú'}:</b> ${esc(h.text)}${h.via?`<em>${VIA[h.via]||''}</em>`:''}</div>${h.who==='v'?`<button class="play" data-say="${i}" aria-label="Escuchar"><svg viewBox="0 0 24 24" width="20" fill="#f4efe6"><path d="M7 5l12 7-12 7z"/></svg></button>`:''}</li>`).join('')}</ul>
-  <button class="main" id="again">Llamar otra vez</button><p class="hint" style="text-align:center">Si te sentiste cómodo, conversa con tu adulto sobre probar el nivel siguiente.</p>`;
+  <button class="main" id="again">Volver al almacén</button><p class="hint" style="text-align:center">Si te sentiste cómodo, conversa con tu adulto sobre probar el nivel siguiente.</p>`;
  $('#revP').querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(s.hist[+b.dataset.say].text));
  $('#again').onclick=()=>{$('#revOv').classList.remove('on');home()};
  $('#revOv').classList.add('on');
@@ -483,11 +497,11 @@ function adult(){
  const n=x=>x||0;
  $('#adultP').innerHTML=`<h2>Panel para adultos</h2><p class="hint">Ajusta la práctica junto con el terapeuta. La configuración y el registro se guardan solo en este dispositivo.</p>
  <h3>Nivel de exigencia</h3>${NIV.map((v,i)=>`<label class="lv"><input type="radio" name="niv" id="niv${i+1}" value="${i+1}" ${cfg.nivel===i+1?'checked':''}><span><b>${i+1}. ${v.t}</b><small>${v.d}</small></span></label>`).join('')}
- <h3>Llamada</h3>
+ <h3>Práctica</h3>
  <div id="servBox"><h3>Servidor propio</h3><p class="hint">Con servidor propio, la IA y la voz chilena de Don Luis funcionan igual para cualquier persona que tenga el código.</p><label class="fld">Dirección del servidor<input id="cfgServ" value="${esc(cfg.servidor)}" placeholder="https://almacen-practica.usuario.workers.dev" inputmode="url" autocomplete="off"></label><label class="fld">Código de acceso<input id="cfgCod" value="${esc(cfg.codigo)}" autocomplete="off"></label><div class="row"><button class="sec" id="ping">Probar conexión</button></div></div>
  <label class="lv"><input type="checkbox" id="cfgIa" ${cfg.ia?'checked':''}><span><b>Don Luis con IA</b><small>Responde con naturalidad a lo que el niño dice o escribe. Ese texto se envía a Claude para generar la respuesta; no se piden ni envían datos personales. Apagado, usa frases preparadas.${AI?'':' (Sin servidor propio, la IA no está disponible en esta vista.)'}</small></span></label>
  <label class="lv"><input type="checkbox" id="cfgVoz" ${cfg.voz?'checked':''}><span><b>Voz de Don Luis</b><small>Lee en voz alta lo que dice. Los subtítulos siempre se ven.</small></span></label>
- <label class="lv"><input type="checkbox" id="cfgRec" ${cfg.grabar?'checked':''}><span><b>Grabar audio de la llamada</b><small>Desde el nivel 3. El audio queda solo en la pantalla de repaso y se borra al cerrar. En claude.ai el navegador no lo permite; funciona si el juego se publica en una página propia. El texto de lo que dice siempre queda en el repaso.</small></span></label>
+ <label class="lv"><input type="checkbox" id="cfgRec" ${cfg.grabar?'checked':''}><span><b>Grabar audio de la práctica</b><small>Desde el nivel 3. El audio queda solo en la pantalla de repaso y se borra al cerrar. En claude.ai el navegador no lo permite; funciona si el juego se publica en una página propia. El texto de lo que dice siempre queda en el repaso.</small></span></label>
  <p class="note">Micrófono para hablar con Don Luis: ${D?'disponible.':'no disponible en esta vista (funciona en Chrome de computador o Android).'}</p>
  <h3>El almacén</h3><label class="fld">Nombre del negocio<input id="cfgTienda" value="${esc(cfg.tienda)}" maxlength="40"></label>
  <label class="fld">Nombre del vendedor<input id="cfgVend" value="${esc(cfg.vendedor)}" maxlength="30"></label>
