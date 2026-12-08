@@ -79,7 +79,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
 .bill{width:80px;height:44px;border-radius:6px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.45)}
 .coin{width:52px;height:52px;border-radius:50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);font-size:14px}
 .m small{position:absolute;top:-8px;right:-6px;background:#f4efe6;color:#0f1f1e;border-radius:999px;font-size:12px;padding:1px 6px}
-.d5000{background:#e69aa3}.d2000{background:#b9a2dc}.d1000{background:#8fd0c4}.d500{background:#e5c35a}.d100{background:#d8d2c2}.d50{background:#c9cdd0}.d10{background:#d49a6a}
+.d5000{background:#e69aa3}.d2000{background:#b9a2dc}.d1000{background:#8fd0c4}.d500{background:#e5c35a}.d100{background:#d8d2c2}.d50{background:#c9cdd0}.d10{background:#d49a6a}.d10000{background:#f0b27a}
 .sum{font-size:16px;margin:4px 0 0}
 .ov{position:fixed;inset:0;background:rgba(5,15,15,.72);display:none;place-items:center;padding:16px;z-index:5}
 .ov.on{display:grid}
@@ -220,8 +220,11 @@ const NIV=[
  {t:'Sin ayuda a la vista',d:'Hablas con el micrófono; las frases quedan escondidas por si las necesitas.'},
  {t:'Con sorpresas',d:'Como el nivel 5, y Don Luis hace alguna pregunta inesperada, como en la vida real.'}];
 const VIA={voz:'micrófono','voz-adulto':'en voz alta',bajito:'bajito',tarjeta:'tocó la frase',escrito:'escrito',demo:'Tomás'};
-const DEN=[5000,2000,1000,500,100,50,10];
-const WAL={5000:1,2000:1,1000:1,500:2,100:5,50:2,10:5};
+const DEN=[10000,5000,2000,1000,500,100,50,10];
+const WAL={10000:0,5000:1,2000:1,1000:1,500:2,100:5,50:2,10:5};
+const MAXI=5;
+const total=()=>S.items.reduce((a,p)=>a+p.precio,0);
+const lista=items=>{const n=items.map(p=>p.nombre.replace(/ \(.*/,'').toLowerCase());return n.length>1?n.slice(0,-1).join(', ')+' y '+n[n.length-1]:n[0]||''};
 const DEF={nivel:3,tienda:'Almacén La Esquina',vendedor:'Don Luis',voz:true,ia:true,grabar:false,prods:{},servidor:'',codigo:''};
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??structuredClone(d)}catch(e){return structuredClone(d)}};
 let cfg={...DEF,...load('almacen.cfg.v1',DEF)};
@@ -277,7 +280,7 @@ async function playBlob(b){const u=URL.createObjectURL(b);const a=new Audio(u);c
 async function speak(t){talk(true);try{if(cfg.voz&&remote()){try{return await playBlob(await api('/tts',{texto:forSpeech(t)},true))}catch(e){}}if(!cfg.voz)await wait(Math.min(3500,700+t.length*45));else if(TTS){try{await TTS.speak(forSpeech(t),{language:'es',rate:.95})}catch(e){if(e?.code==='not_granted')TTS=null;await sysSpeak(t)}}else await sysSpeak(t)}finally{talk(false)}}
 async function vSay(t){lastV=t;S&&S.hist.push({who:'v',text:t});$('#capWho').textContent=cfg.vendedor;$('#cap').textContent=t;await speak(t)}
 function thinking(){$('#capWho').textContent=cfg.vendedor;$('#cap').innerHTML='<span class="dots" aria-label="Pensando"><span></span><span></span><span></span></span>'}
-const setCounter=id=>{$('#counter').innerHTML=id?`<use href="#p-${id}" x="246" y="128" width="48" height="48"/>`:''};
+const setCounter=()=>{$('#counter').innerHTML=(S?.items||[]).map((p,i)=>`<use href="#p-${p.id}" x="${150+i*22}" y="136" width="40" height="40"/>`).join('')};
 
 function startInfo(){$('#stTitle').textContent=`${cfg.vendedor} te está llamando`;$('#stShop').textContent=cfg.tienda;const n=NIV[cfg.nivel-1];$('#stLvl').textContent=`Nivel ${cfg.nivel}: ${n.t}`;
  $('#vName').textContent=cfg.vendedor;$('#sName').textContent=cfg.tienda;$('#kbName').textContent=cfg.vendedor;
@@ -287,10 +290,10 @@ function startInfo(){$('#stTitle').textContent=`${cfg.vendedor} te está llamand
 const PASO_TXT={
  saludo:()=>'El niño te acaba de saludar o responder. Salúdalo de vuelta con cariño y pregúntale qué va a llevar. avanzar=true.',
  pedir:()=>`Identifica qué producto pide.${S.point?` Está señalando: ${S.point.nombre} (id ${S.point.id}); "eso" o "esto" es ese producto.`:''} Si lo identificas, pon su id en "producto", confírmalo ("Ya, ${'una leche'}.") y pregunta "¿Algo más?". Si pide algo que no tienes, di amablemente que no te queda y nombra dos productos que sí tienes. Si no se entiende, ofrece dos opciones.`,
- mas:()=>'Ya preguntaste "¿Algo más?". Si dice que no o algo parecido, responde solo algo breve como "Ya, perfecto." con avanzar=true (el juego dirá el precio). Si pide otra cosa, dile con cariño que hoy practicamos con un solo producto y pregunta si es todo, avanzar=false.'+(S.nivel>=6&&!S.sorpresa?' Además, antes de cerrar haz UNA pregunta sencilla de la vida real (por ejemplo "¿Quieres bolsita?" o "¿Lo quieres heladito?") con avanzar=false, y pon en "sugerencias" dos respuestas cortas posibles. Cuando conteste, di "Ya, perfecto." con avanzar=true.':''),
+ mas:()=>`Ya lleva: ${lista(S.items)}. Preguntaste "¿Algo más?". Si pide otro producto de la lista${S.point?` (está señalando: ${S.point.nombre}, id ${S.point.id})`:''}, pon su id en "producto", confírmalo ("Ya, un chicle.") y vuelve a preguntar "¿Algo más?", con avanzar=false.${S.items.length>=MAXI?' Ya lleva el máximo de hoy: dile con cariño que con eso estamos listos, avanzar=true.':''} Si pide algo que no vendes, dile amablemente que no te queda, nombra uno o dos productos que sí tienes y pregunta si quiere algo más, avanzar=false. Si dice que no o que es todo, responde solo algo breve como "Ya, perfecto." con avanzar=true (el juego dirá el total).`+(S.nivel>=6&&!S.sorpresa?' Además, antes de cerrar haz UNA pregunta sencilla de la vida real (por ejemplo "¿Quieres bolsita?" o "¿Lo quieres heladito?") con avanzar=false, y pon en "sugerencias" dos respuestas cortas posibles. Cuando conteste, di "Ya, perfecto." con avanzar=true.':''),
  chao:()=>'El niño se está despidiendo. Despídete con cariño en pocas palabras. avanzar=true.'};
 async function aiTurn(text){
- if(remote())return clean(await api('/chat',{vendedor:cfg.vendedor,tienda:cfg.tienda,paso:S.paso,nivel:S.nivel,sorpresa:S.nivel>=6&&!S.sorpresa,apuntando:S.point?{id:S.point.id}:null,productos:prods().map(p=>({id:p.id,nombre:p.nombre,precio:p.precio})),historial:S.hist.slice(-10).map(h=>({who:h.who,text:h.text}))}));
+ if(remote())return clean(await api('/chat',{vendedor:cfg.vendedor,tienda:cfg.tienda,paso:S.paso,nivel:S.nivel,sorpresa:S.nivel>=6&&!S.sorpresa,apuntando:S.point?{id:S.point.id}:null,llevando:S.items.map(p=>p.id),productos:prods().map(p=>({id:p.id,nombre:p.nombre,precio:p.precio})),historial:S.hist.slice(-10).map(h=>({who:h.who,text:h.text}))}));
  const list=prods().map(p=>`${p.id}: ${p.nombre} ${fmt(p.precio)}`).join('; ');
  const hist=S.hist.slice(-8).map(h=>(h.who==='v'?cfg.vendedor:'Niño')+': '+h.text).join('\n');
  const prompt=`Eres "${cfg.vendedor}", el almacenero de "${cfg.tienda}", un almacén de barrio en Chile. Estás en una videollamada de práctica con un niño de 10 años que está aprendiendo a hacer compras con calma.
@@ -302,7 +305,7 @@ Reglas:
 - Si dice algo fuera del tema, responde muy breve y con cariño, y vuelve a la compra. Si dice un garabato, no lo retes: sigue amable.
 - Nunca hables de su forma de hablar, de terapia ni de dificultades. Trátalo como a cualquier cliente del almacén.
 - Entiende expresiones chilenas (luca = $1.000, al tiro, po, cachai). Si el texto viene del micrófono con errores, interpreta la intención más probable.
-- Productos disponibles (solo estos; un producto por compra): ${list}.
+- Productos disponibles (solo estos): ${list}.
 - Paso actual: ${S.paso}. ${PASO_TXT[S.paso]()}
 Conversación hasta ahora:
 ${hist}
@@ -319,7 +322,10 @@ function localTurn(text){
  if(S.paso==='pedir'){const p=findProd(text)||(S.point&&/\b(eso|esto|ese|esa|este|esta)\b/.test(norm(text))?S.point:null);
   if(p)return{producto:p.id,respuesta:`Ya, ${p.frase}. ¿Algo más?`};
   return{respuesta:`Tengo ${prods().slice(0,3).map(p=>p.nombre.replace(/ \(.*/,'').toLowerCase()).join(', ')} y más. ¿Qué te doy?`}}
- if(S.paso==='mas')return{respuesta:'Ya, perfecto.',avanzar:true};
+ if(S.paso==='mas'){const p=findProd(text)||(S.point&&/\b(eso|esto|ese|esa|este|esta)\b/.test(norm(text))?S.point:null);
+  if(p&&S.items.length<MAXI)return{producto:p.id,respuesta:`Ya, ${p.frase}. ¿Algo más?`,avanzar:false};
+  if(/\b(no|nada|todo|listo)\b/.test(norm(text))||S.items.length>=MAXI)return{respuesta:'Ya, perfecto.',avanzar:true};
+  return{respuesta:'Eso no me queda. ¿Quieres algo más?',avanzar:false}}
  return{respuesta:'¡Chao! Que te vaya súper bien.'};
 }
 async function handle(text,via){
@@ -334,11 +340,15 @@ async function handle(text,via){
  if(p==='saludo')next='pedir';
  else if(p==='pedir'){
   const found=prods().find(x=>x.id===r.producto)||findProd(text)||(S.point&&/\b(eso|esto|ese|esa|este|esta)\b/.test(norm(text))?S.point:null);
-  if(found){S.prod=found;setCounter(found.id);next='mas';if(!r.producto)say=`Ya, ${found.frase}. ¿Algo más?`}
+  if(found){S.items.push(found);S.point=null;setCounter();next='mas';if(!r.producto)say=`Ya, ${found.frase}. ¿Algo más?`}
  }
- else if(p==='mas'){if(r.avanzar||S.stepTurns>=3)next='pagar';else S.sorpresa=true}
+ else if(p==='mas'){
+  const found=S.items.length<MAXI&&(prods().find(x=>x.id===r.producto)||(!r.producto&&(findProd(text)||(S.point&&/\b(eso|esto|ese|esa|este|esta)\b/.test(norm(text))?S.point:null))));
+  if(found){S.items.push(found);S.point=null;S.stepTurns=0;setCounter();if(!r.producto)say=`Ya, ${found.frase}. ¿Algo más?`}
+  else if(r.avanzar||S.stepTurns>=4||S.items.length>=MAXI)next='pagar';
+  else if(!/no me queda|no tengo|no vendo/i.test(say))S.sorpresa=true}
  else if(p==='chao')next='fin';
- if(next==='pagar')say=(say?say+' ':'')+`Son ${fmt(S.prod.precio)}.`;
+ if(next==='pagar')say=(say?say+' ':'')+`Son ${fmt(total())}.`;
  S.sug=r.sugerencias&&r.sugerencias.length?r.sugerencias:null;
  if(next!==p){S.paso=next;S.stepTurns=0}
  if(!S)return;
@@ -351,7 +361,7 @@ async function handle(text,via){
 function chips(){
  if(S.paso==='saludo')return['Hola','Hola, buenas tardes','Bien, gracias'];
  if(S.paso==='pedir')return S.point?['Quiero eso, por favor',`¿Me vende ${S.point.frase}, por favor?`,`Quiero ${S.point.frase}, por favor`]:[];
- if(S.paso==='mas')return S.sug||['No, eso no más, gracias','No, nada más'];
+ if(S.paso==='mas')return S.sug||[...(S.point?['También quiero eso',`¿Me vende también ${S.point.frase}?`]:[]),'No, eso no más, gracias','No, nada más'];
  return['Gracias, chao','Gracias, que esté bien'];
 }
 const HINT=['','Toca una frase para decirla.','Elige una frase y dila bajito, o usa el micrófono.','Usa el micrófono, o elige una frase y dila en voz alta.','Habla con el micrófono cuando quieras.','Habla con el micrófono cuando quieras.'];
@@ -361,7 +371,7 @@ function tools(){
  if(S.paso==='pagar')return pay();
  if(L===1)return act(`<p class="hint">Tomás está practicando. Mira y escucha; tú decides cuándo seguir.</p><button class="main" data-next>Siguiente</button>`,{next:demo});
  let h='';
- if(S.paso==='pedir')h+=`<p class="hint">Toca un producto para señalarlo:</p><div class="shelf">${prods().map(p=>`<button class="pt${S.point?.id===p.id?' sel':''}" data-pt="${p.id}"><svg viewBox="0 0 40 40"><use href="#p-${p.id}"/></svg>${esc(p.nombre)}<span>${fmt(p.precio)}</span></button>`).join('')}</div>`;
+ if(S.paso==='pedir'||(S.paso==='mas'&&!S.sug&&S.items.length<MAXI))h+=`<p class="hint">${S.paso==='pedir'?'Toca un producto para señalarlo:':'¿Quieres algo más? Puedes señalar otro producto:'}</p><div class="shelf">${prods().map(p=>`<button class="pt${S.point?.id===p.id?' sel':''}" data-pt="${p.id}"><svg viewBox="0 0 40 40"><use href="#p-${p.id}"/></svg>${esc(p.nombre)}<span>${fmt(p.precio)}</span></button>`).join('')}</div>`;
  const c=chips();
  if(c.length){
   if(L>=5&&!S.help)h+=`<p class="hint">${HINT[L-1]}</p><button class="sec" data-help>Ver frases de ayuda</button>`;
@@ -385,11 +395,12 @@ function demo(){
 }
 const mcls=d=>(d>=1000?'bill':'coin')+' d'+d;
 function pay(){
- const price=S.prod.precio;
- if(S.nivel===1){const b=[1000,2000,5000].find(x=>x>=price);return act(`<p class="hint">Tomás paga con un billete de ${fmt(b)}.</p><button class="main" data-next>Siguiente</button>`,{next:()=>paid(b-price)})}
+ const price=total();
+ {const have=DEN.reduce((a,d)=>a+d*S.wallet[d],0)+S.cart.reduce((a,b)=>a+b,0);if(have<price)S.wallet[10000]+=Math.ceil((price-have)/10000)}
+ if(S.nivel===1){const b=[1000,2000,5000,10000].find(x=>x>=price)||10000*Math.ceil(price/10000);return act(`<p class="hint">Tomás paga con un billete de ${fmt(b)}.</p><button class="main" data-next>Siguiente</button>`,{next:()=>paid(b-price)})}
  const tot=S.cart.reduce((a,b)=>a+b,0);
- act(`<p class="hint">Toca la plata para dejarla en el mesón. Cuesta <b>${fmt(price)}</b>.</p>
-  <div class="wallet">${DEN.map(d=>`<button class="m ${mcls(d)}" data-w="${d}" ${S.wallet[d]?'':'disabled'}>${fmt(d)}<small>×${S.wallet[d]}</small></button>`).join('')}</div>
+ act(`<p class="hint">Toca la plata para dejarla en el mesón. ${S.items.length>1?`Todo junto cuesta`:'Cuesta'} <b>${fmt(price)}</b>.</p>
+  <div class="wallet">${DEN.filter(d=>S.wallet[d]||d<10000).map(d=>`<button class="m ${mcls(d)}" data-w="${d}" ${S.wallet[d]?'':'disabled'}>${fmt(d)}<small>×${S.wallet[d]}</small></button>`).join('')}</div>
   <div class="tray">${S.cart.length?S.cart.map((d,i)=>`<button class="m ${mcls(d)}" data-r="${i}" aria-label="Sacar ${fmt(d)}">${fmt(d)}</button>`).join(''):'<p class="empty">El mesón está vacío</p>'}</div>
   <p class="sum">Pusiste <b>${fmt(tot)}</b>${tot<price?` · faltan ${fmt(price-tot)}`:tot>price?` · te dan ${fmt(tot-price)} de vuelto`:' · justo'}</p>
   <button class="main" data-pay ${tot>=price?'':'disabled'}>Pagar</button>`,
@@ -429,7 +440,7 @@ const recStop=()=>new Promise(res=>{$('#rec').hidden=true;if(!REC.mr||REC.mr.sta
 
 async function answer(){
  if(!prods().length)return toast('No hay productos activos. Revisa el panel de adultos.');
- S={nivel:cfg.nivel,paso:'saludo',stepTurns:0,prod:null,point:null,cart:[],wallet:{...WAL},pausas:0,bajadas:[],vuelto:0,hist:[],cnt:{},t0:Date.now(),help:false,sug:null,sorpresa:false};
+ S={nivel:cfg.nivel,paso:'saludo',stepTurns:0,items:[],point:null,cart:[],wallet:{...WAL},pausas:0,bajadas:[],vuelto:0,hist:[],cnt:{},t0:Date.now(),help:false,sug:null,sorpresa:false};
  if(REC.url){URL.revokeObjectURL(REC.url);REC.url=null}REC.mr=null;
  $('#start').classList.remove('on');setCounter(null);$('#said').textContent='';
  clearInterval(timer);timer=setInterval(()=>{if(!S)return;const s=Math.floor((Date.now()-S.t0)/1000);$('#tm').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
@@ -445,11 +456,11 @@ async function endCall(done){
  try{speechSynthesis.cancel();TTS?.stop();curAudio?.pause();if(listening)D?.stop().catch(()=>{})}catch(e){}
  await recStop();
  const dur=Math.round((Date.now()-s.t0)/1000),c=s.cnt;
- log.unshift({fecha:new Date().toLocaleString('es-CL'),nivel:s.nivel,producto:s.prod?s.prod.nombre:'—',completo:done,dur,voz:(c.voz||0)+(c['voz-adulto']||0),bajito:c.bajito||0,tarjeta:c.tarjeta||0,escrito:c.escrito||0,pausas:s.pausas,bajadas:s.bajadas,ia:!!(AI&&cfg.ia)});
+ log.unshift({fecha:new Date().toLocaleString('es-CL'),nivel:s.nivel,producto:s.items.length?s.items.map(p=>p.nombre).join(', '):'—',completo:done,dur,voz:(c.voz||0)+(c['voz-adulto']||0),bajito:c.bajito||0,tarjeta:c.tarjeta||0,escrito:c.escrito||0,pausas:s.pausas,bajadas:s.bajadas,ia:!!(AI&&cfg.ia)});
  log=log.slice(0,100);save();
  const mins=dur>=60?`${Math.floor(dur/60)} min ${dur%60} s`:`${dur} s`;
  $('#revP').innerHTML=`<h2>${done?'¡Compra lista!':'Llamada terminada'}</h2>
-  <p>${done?`Compraste ${esc(s.prod.nombre.toLowerCase())} por ${fmt(s.prod.precio)}.${s.vuelto?` Te dieron ${fmt(s.vuelto)} de vuelto.`:''}`:'Bien por intentarlo. Cada llamada cuenta.'}</p>
+  <p>${done?`Compraste ${esc(lista(s.items))} por ${fmt(s.items.reduce((a,p)=>a+p.precio,0))}.${s.vuelto?` Te dieron ${fmt(s.vuelto)} de vuelto.`:''}`:'Bien por intentarlo. Cada llamada cuenta.'}</p>
   ${s.bajadas.length?'<p class="hint">Usaste una forma más fácil cuando la necesitaste. Eso también es avanzar.</p>':''}
   <div class="stats"><div><b>${mins}</b>de llamada</div><div><b>${(c.voz||0)+(c['voz-adulto']||0)}</b>en voz alta</div><div><b>${c.bajito||0}</b>bajito</div><div><b>${(c.tarjeta||0)+(c.escrito||0)}</b>tocadas o escritas</div></div>
   ${REC.url?`<h3>Tu grabación</h3><audio controls src="${REC.url}"></audio>`:''}
@@ -473,7 +484,7 @@ function adult(){
  $('#adultP').innerHTML=`<h2>Panel para adultos</h2><p class="hint">Ajusta la práctica junto con el terapeuta. La configuración y el registro se guardan solo en este dispositivo.</p>
  <h3>Nivel de exigencia</h3>${NIV.map((v,i)=>`<label class="lv"><input type="radio" name="niv" id="niv${i+1}" value="${i+1}" ${cfg.nivel===i+1?'checked':''}><span><b>${i+1}. ${v.t}</b><small>${v.d}</small></span></label>`).join('')}
  <h3>Llamada</h3>
- <h3>Servidor propio</h3><p class="hint">Con servidor propio, la IA y la voz chilena de Don Luis funcionan igual para cualquier persona que tenga el código.</p><label class="fld">Dirección del servidor<input id="cfgServ" value="${esc(cfg.servidor)}" placeholder="https://almacen-practica.usuario.workers.dev" inputmode="url" autocomplete="off"></label><label class="fld">Código de acceso<input id="cfgCod" value="${esc(cfg.codigo)}" autocomplete="off"></label><div class="row"><button class="sec" id="ping">Probar conexión</button></div>
+ <div id="servBox"><h3>Servidor propio</h3><p class="hint">Con servidor propio, la IA y la voz chilena de Don Luis funcionan igual para cualquier persona que tenga el código.</p><label class="fld">Dirección del servidor<input id="cfgServ" value="${esc(cfg.servidor)}" placeholder="https://almacen-practica.usuario.workers.dev" inputmode="url" autocomplete="off"></label><label class="fld">Código de acceso<input id="cfgCod" value="${esc(cfg.codigo)}" autocomplete="off"></label><div class="row"><button class="sec" id="ping">Probar conexión</button></div></div>
  <label class="lv"><input type="checkbox" id="cfgIa" ${cfg.ia?'checked':''}><span><b>Don Luis con IA</b><small>Responde con naturalidad a lo que el niño dice o escribe. Ese texto se envía a Claude para generar la respuesta; no se piden ni envían datos personales. Apagado, usa frases preparadas.${AI?'':' (Sin servidor propio, la IA no está disponible en esta vista.)'}</small></span></label>
  <label class="lv"><input type="checkbox" id="cfgVoz" ${cfg.voz?'checked':''}><span><b>Voz de Don Luis</b><small>Lee en voz alta lo que dice. Los subtítulos siempre se ven.</small></span></label>
  <label class="lv"><input type="checkbox" id="cfgRec" ${cfg.grabar?'checked':''}><span><b>Grabar audio de la llamada</b><small>Desde el nivel 3. El audio queda solo en la pantalla de repaso y se borra al cerrar. En claude.ai el navegador no lo permite; funciona si el juego se publica en una página propia. El texto de lo que dice siempre queda en el repaso.</small></span></label>
@@ -485,7 +496,7 @@ function adult(){
  <h3>Registro de prácticas</h3>${log.length?`<ul class="log">${log.slice(0,15).map(l=>`<li>${esc(l.fecha)} · nivel ${l.nivel} · ${esc(l.producto)} · ${l.completo?'completa':'terminó antes'}${l.dur?` · ${l.dur} s`:''} · voz alta ${n(l.voz)}, bajito ${n(l.bajito)}, tocadas ${n(l.tarjeta)}, escritas ${n(l.escrito)}${l.pausas?` · ${l.pausas} pausa(s)`:''}${l.bajadas?.length?` · más fácil en: ${esc(l.bajadas.join(', '))}`:''}</li>`).join('')}</ul>`:'<p class="hint">Aún no hay prácticas registradas.</p>'}
  <div class="row"><button class="sec" id="copyLog">Copiar registro</button><button class="sec" id="clrLog">Borrar registro</button></div>
  <button class="main" id="saveCfg">Guardar y cerrar</button>`;
- $('#adultOv').classList.add('on');
+ $('#adultOv').classList.add('on');if(window.claude?.use)$('#servBox').hidden=true;
  $('#ping').onclick=async()=>{const sv=cfg.servidor,cd=cfg.codigo;cfg.servidor=$('#cfgServ').value.trim();cfg.codigo=$('#cfgCod').value.trim();try{const r=await api('/ping');toast('Conectado. IA: '+(r.ia?'sí':'falta clave')+'. Voz: '+(r.voz?'sí':'falta clave')+'.')}catch(e){toast('No se pudo conectar: '+e.message)}finally{cfg.servidor=sv;cfg.codigo=cd}};
  $('#copyLog').onclick=()=>{const t=log.map(l=>[l.fecha,'nivel '+l.nivel,l.producto,l.completo?'completa':'terminó antes',(l.dur||0)+' s','voz alta '+n(l.voz),'bajito '+n(l.bajito),'tocadas '+n(l.tarjeta),'escritas '+n(l.escrito),'pausas '+n(l.pausas),'más fácil en: '+((l.bajadas||[]).join(', ')||'—')].join('\t')).join('\n');navigator.clipboard.writeText(t||'Sin registros').then(()=>toast('Registro copiado.'),()=>toast('No se pudo copiar.'))};
  let sure=false;$('#clrLog').onclick=e=>{if(!sure){sure=true;e.target.textContent='¿Seguro? Toca otra vez';return}log=[];save();adult();toast('Registro borrado.')};

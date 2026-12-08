@@ -73,13 +73,14 @@ async function chat(b, env) {
     id: clean(p.id, 20), nombre: clean(p.nombre, 40), precio: Math.max(0, Math.min(99999, Math.round(+p.precio || 0))),
   }));
   const apunta = b.apuntando && productos.find(p => p.id === clean(b.apuntando.id, 20));
+  const llevando = (Array.isArray(b.llevando) ? b.llevando : []).slice(0, 5).map(id => productos.find(p => p.id === clean(id, 20))).filter(Boolean);
   const historial = (Array.isArray(b.historial) ? b.historial : []).slice(-10)
     .map(h => (h.who === 'v' ? vendedor : 'Niño') + ': ' + clean(h.text, 200)).join('\n');
 
   const instruccionPaso = {
     saludo: 'El niño te acaba de saludar o responder. Salúdalo de vuelta con cariño y pregúntale qué va a llevar. avanzar=true.',
     pedir: `Identifica qué producto pide.${apunta ? ` Está señalando: ${apunta.nombre} (id ${apunta.id}); "eso" o "esto" es ese producto.` : ''} Si lo identificas, pon su id en "producto", confírmalo (por ejemplo "Ya, una leche.") y pregunta "¿Algo más?". Si pide algo que no tienes, di amablemente que no te queda y nombra dos productos que sí tienes. Si no se entiende, ofrece dos opciones.`,
-    mas: 'Ya preguntaste "¿Algo más?". Si dice que no o algo parecido, responde solo algo breve como "Ya, perfecto." con avanzar=true (el juego dirá el precio). Si pide otra cosa, dile con cariño que hoy practicamos con un solo producto y pregunta si es todo, avanzar=false.'
+    mas: `Ya lleva: ${llevando.map(p => p.nombre).join(', ') || 'nada aún'}. Preguntaste "¿Algo más?". Si pide otro producto de la lista${apunta ? ` (está señalando: ${apunta.nombre}, id ${apunta.id})` : ''}, pon su id en "producto", confírmalo (por ejemplo "Ya, un chicle.") y vuelve a preguntar "¿Algo más?", con avanzar=false.${llevando.length >= 5 ? ' Ya lleva el máximo de hoy: dile con cariño que con eso estamos listos, avanzar=true.' : ''} Si pide algo que no vendes, dile amablemente que no te queda, nombra uno o dos productos que sí tienes y pregunta si quiere algo más, avanzar=false. Si dice que no o que es todo, responde solo algo breve como "Ya, perfecto." con avanzar=true (el juego dirá el total).`
       + (b.sorpresa ? ' Además, antes de cerrar haz UNA pregunta sencilla de la vida real (por ejemplo "¿Quieres bolsita?" o "¿Lo quieres heladito?") con avanzar=false, y pon en "sugerencias" dos respuestas cortas posibles. Cuando conteste, di "Ya, perfecto." con avanzar=true.' : ''),
     chao: 'El niño se está despidiendo. Despídete con cariño en pocas palabras. avanzar=true.',
   }[paso];
@@ -95,7 +96,7 @@ Reglas:
 - Entiende expresiones chilenas (luca = $1.000, al tiro, po, cachai). Si el texto viene del micrófono con errores, interpreta la intención más probable.
 - "producto" es el id de un producto de la lista, o null. "sugerencias" va vacío salvo que se indique otra cosa.`;
 
-  const user = `Productos disponibles (solo estos; un producto por compra): ${productos.map(p => `${p.id}: ${p.nombre} ${pesos(p.precio)}`).join('; ')}.
+  const user = `Productos disponibles (solo estos): ${productos.map(p => `${p.id}: ${p.nombre} ${pesos(p.precio)}`).join('; ')}.
 Paso actual: ${paso}. ${instruccionPaso}
 Conversación hasta ahora:
 ${historial}`;
