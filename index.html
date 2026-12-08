@@ -119,6 +119,30 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
 .row{display:flex;gap:8px;flex-wrap:wrap}.row .sec{width:auto;margin:8px 0 0}
 .note{font-size:14px;color:var(--soft)}
 audio{width:100%;margin-top:6px}
+.sched{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:8px}
+.sched span{font-size:12px;text-align:center;padding-top:5px;border-top:4px solid var(--line);color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sched .ok{border-color:var(--teal);color:var(--ink)}
+.sched .now{border-color:#ffd36b;color:var(--ink);font-weight:800}
+#role{background:radial-gradient(circle at 50% 25%,#23524e,#0f1f1e 70%);text-align:center;align-content:center}
+#role h1{font:800 clamp(30px,7vw,40px)/1.05 "Baloo 2",sans-serif;margin:6px 0 4px}
+#role p{color:var(--soft);margin:0 0 18px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(520px,100%);margin:0 auto}
+.rb{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:18px 10px;display:grid;justify-items:center;gap:8px;font:800 19px/1.15 "Baloo 2",sans-serif}
+.rb svg{width:72px;height:72px}
+.rb small{font:400 14px/1.3 Nunito,sans-serif;color:var(--soft)}
+.rb.kid{border-color:#ffd36b}
+.info{text-align:left}
+.info h2{margin-bottom:4px}
+.info p,.info li{font-size:16px}
+.info ol{padding-left:22px;margin:6px 0}
+.info li{margin:4px 0}
+.box{background:var(--bg);border-radius:14px;padding:12px 14px;margin:10px 0}
+.sch{list-style:none;padding:0;margin:10px 0}
+.sch li{display:grid;grid-template-columns:34px 46px minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:18px;line-height:1.3}
+.sch b.n{width:34px;height:34px;border-radius:50%;background:var(--teal);display:grid;place-items:center;font:800 18px "Baloo 2",sans-serif}
+.sch svg{width:46px;height:46px}
+.can{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:8px;margin:8px 0;padding:0;list-style:none}
+.can li{background:var(--bg);border-radius:12px;padding:8px 12px;font-size:16px}
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#f4efe6;color:#0f1f1e;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9;width:max-content;max-width:90vw}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){#vend.speaking .mo,.breath,.dots span{animation:none}.front .door{transition:none}#vend.speaking .mo{opacity:1}.gear.hold::after{transition:none}}
@@ -168,7 +192,7 @@ audio{width:100%;margin-top:6px}
     </svg>
     <div class="me" id="me"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="8" fill="#8fd8cf"/><path d="M6 38c1-9 7-14 14-14s13 5 14 14z" fill="#8fd8cf"/></svg><b id="meName">Tú</b></div>
   </section>
-  <section class="cap"><div class="lbl" id="capWho"></div><p id="cap" aria-live="polite"></p><p id="said"></p></section>
+  <section class="cap"><div class="sched" id="sched" aria-label="Pasos de la compra"></div><div class="lbl" id="capWho"></div><p id="cap" aria-live="polite"></p><p id="said"></p></section>
   <section class="tools" id="tools"></section>
   <nav class="ctl">
     <button class="cb" id="bPause" aria-label="Pausa"><svg viewBox="0 0 24 24" fill="#f4efe6"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><small>Pausa</small></button>
@@ -179,7 +203,19 @@ audio{width:100%;margin-top:6px}
   </nav>
 </div>
 
-<div class="ov on" id="start">
+<div class="ov on" id="role">
+  <div>
+    <h1>Almacén de práctica</h1>
+    <p>¿Quién va a usar el almacén ahora?</p>
+    <div class="roles">
+      <button class="rb kid" id="goKid"><svg viewBox="0 0 40 40"><circle cx="20" cy="13" r="8" fill="#ffd36b"/><path d="M7 38c1-9 6-14 13-14s12 5 13 14z" fill="#ffd36b"/></svg>Soy niño o niña<small>Ir de compras al almacén</small></button>
+      <button class="rb" id="goAdult"><svg viewBox="0 0 40 40"><circle cx="15" cy="12" r="7" fill="#8fd8cf"/><path d="M3 38c1-9 5-13 12-13s11 4 12 13z" fill="#8fd8cf"/><rect x="25" y="16" width="12" height="16" rx="2" fill="#f4efe6"/><path d="M28 21h6M28 25h6M28 29h4" stroke="#2f8a83" stroke-width="1.6"/></svg>Soy adulto o terapeuta<small>Cómo funciona y configuración</small></button>
+    </div>
+  </div>
+</div>
+<div class="ov" id="kidOv"><div class="panel info" id="kidP"></div></div>
+<div class="ov" id="adultInfoOv"><div class="panel info" id="adultInfoP"></div></div>
+<div class="ov" id="start">
   <button class="gear" data-gear aria-label="Panel para adultos: mantener presionado"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button>
   <svg class="front" viewBox="0 0 220 150" role="img" aria-label="Fachada del almacén del barrio">
     <rect x="0" y="134" width="220" height="16" rx="3" fill="#8d9a98"/><rect x="0" y="134" width="220" height="3" fill="#b7c2c0"/>
@@ -201,6 +237,7 @@ audio{width:100%;margin-top:6px}
   <p id="stLvl"></p>
   <button class="answer" id="bAnswer"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4h11v17M15 6h4v15M2 21h20"/><circle cx="12" cy="13" r=".8" fill="#fff"/></svg>Entrar al almacén</button>
   <p class="note" id="stNote"></p>
+  <button class="sec" id="toRole" style="max-width:260px">Volver al inicio</button>
 </div>
 <div class="ov" id="cardOv"><div class="panel cardp" id="cardP"></div></div>
 <div class="ov" id="kbOv"><form class="panel" id="kbForm"><h2>Escríbele a <span id="kbName">Don Luis</span></h2><p class="hint">Escribir también es una forma de comunicarse.</p><input id="kbIn" autocomplete="off" maxlength="120" placeholder="Por ejemplo: quiero una leche"><button class="main" type="submit">Enviar</button><button class="sec" type="button" id="kbX">Cancelar</button></form></div>
@@ -424,6 +461,7 @@ async function paid(v){S.vuelto=v;S.paso='chao';S.stepTurns=0;busy=true;controls
  await vSay((v>0?`Gracias. Aquí está tu vuelto: ${fmt(v)}.`:'Justito, gracias.')+' ¡Que te vaya bien!');busy=false;controls();tools()}
 
 function controls(){
+ sched();
  const L=S?S.nivel:0;
  $('#bKey').style.visibility=S&&L>=2?'':'hidden';$('#bKey').disabled=busy;
  $('#bMic').style.display=D&&L>=3?'':'none';$('#bMic').disabled=busy&&!listening;
@@ -519,8 +557,70 @@ function adult(){
   cfg.tienda=$('#cfgTienda').value.trim()||DEF.tienda;cfg.vendedor=$('#cfgVend').value.trim()||DEF.vendedor;
   cfg.voz=$('#cfgVoz').checked;cfg.servidor=$('#cfgServ').value.trim();cfg.codigo=$('#cfgCod').value.trim();cfg.ia=$('#cfgIa').checked;cfg.grabar=$('#cfgRec').checked;
   for(const p of PROD){cfg.prods[p.id]={on:$('#on-'+p.id).checked,precio:Math.min(9000,Math.max(10,Math.round((+$('#pr-'+p.id).value||PRECIO[p.id])/10)*10))}}
-  save();$('#adultOv').classList.remove('on');if(S)endCall(false).then(()=>{});else home()};
+  save();$('#adultOv').classList.remove('on');startInfo();if($('#adultInfoOv').classList.contains('on'))return adultInfo();if(S)endCall(false).then(()=>{});else home()};
 }
+/* step indicator during the visit: always shows where the child is */
+const SCH=['Saludar','Pedir','¿Algo más?','Pagar','Despedirse'],SCHI={saludo:0,pedir:1,mas:2,pagar:3,chao:4,fin:5};
+function sched(){const i=S?SCHI[S.paso]??0:-1;$('#sched').innerHTML=S?SCH.map((t,k)=>`<span class="${k<i?'ok':k===i?'now':''}">${t}</span>`).join(''):''}
+
+/* who is using it: a clear plan for the child, a guide for the adult */
+const ic={
+ door:'<svg viewBox="0 0 40 40"><rect x="8" y="4" width="24" height="34" rx="2" fill="#c98a4b"/><circle cx="27" cy="22" r="2" fill="#ffd36b"/></svg>',
+ hola:'<svg viewBox="160 72 80 80"><use href="#face" x="160" y="70" width="80" height="80"/></svg>',
+ pick:'<svg viewBox="0 0 40 40"><use href="#p-leche" x="0" y="2" width="22" height="22"/><use href="#p-chicle" x="18" y="14" width="22" height="22"/></svg>',
+ mas:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#2f8a83"/><text x="20" y="28" text-anchor="middle" fill="#fff" font-size="22" font-weight="800" font-family="sans-serif">?</text></svg>',
+ pay:'<svg viewBox="0 0 40 40"><rect x="2" y="10" width="26" height="15" rx="2" fill="#8fd0c4"/><circle cx="29" cy="27" r="9" fill="#e5c35a"/></svg>',
+ chao:'<svg viewBox="0 0 40 40"><path d="M10 34V16a3 3 0 0 1 6 0v8V8a3 3 0 0 1 6 0v14V10a3 3 0 0 1 6 0v18c0 6-4 9-9 9s-9-3-9-3z" fill="#ffd36b"/></svg>'};
+const HOW=['Hoy solo miras: Tomás hace la compra y tú tocas "Siguiente" cuando quieras.','Tocas la frase que quieres decir. También puedes escribirla.','Eliges una frase y la dices bajito. Mover los labios también vale.','Dices la frase en voz alta a tu adulto, o hablas con el micrófono.','Hablas con el micrófono. Si no sabes qué decir, puedes ver las frases de ayuda.','Hablas con el micrófono. Don Luis puede hacerte una pregunta sorpresa, como "¿Quieres bolsita?". Puedes decir sí o no.'];
+const KSTEPS=()=>[['door','Entras al almacén.'],['hola',`${cfg.vendedor} te saluda: "¡Hola!". Tú también lo saludas.`],['pick',`${cfg.vendedor} pregunta qué vas a llevar. Tú eliges y lo pides. Puedes tocar el producto para señalarlo.`],['mas','Te pregunta "¿Algo más?". Puedes pedir otra cosa o decir "No, eso no más".'],['pay','Te dice cuánto cuesta. Pagas con monedas y billetes, y recibes el vuelto.'],['chao','Dices "Gracias, chao" y sales del almacén.']];
+function kidInfo(){
+ const st=KSTEPS();
+ $('#kidP').innerHTML=`<h2>Así será tu visita</h2><p>Vas a ir al ${esc(cfg.tienda)}. Esto es lo que va a pasar, en orden:</p>
+ <ol class="sch">${st.map(([k,t],i)=>`<li><b class="n">${i+1}</b>${ic[k]}<span>${esc(t)}</span></li>`).join('')}</ol>
+ <div class="box"><b>Cómo vas a responder hoy</b><br>${esc(HOW[cfg.nivel-1])}</div>
+ <b>Siempre puedes:</b>
+ <ul class="can"><li>Tocar <b>Pausa</b> si necesitas descansar.</li><li>Tocar <b>Repetir</b> para escuchar otra vez.</li><li>Tocar <b>Salir</b> cuando quieras terminar.</li><li>Ir a tu ritmo: nadie te apura y no hay respuestas malas.</li></ul>
+ <button class="main" id="kidGo">Estoy listo, ir al almacén</button><button class="sec" id="kidHear">Escuchar las instrucciones</button><button class="sec" id="kidBack">Volver</button>`;
+ $('#kidOv').classList.add('on');
+ $('#kidGo').onclick=()=>{try{speechSynthesis.cancel();TTS?.stop();curAudio?.pause()}catch(e){}$('#kidOv').classList.remove('on');home()};
+ $('#kidHear').onclick=()=>speak(`Así será tu visita. ${st.map(([,t],i)=>`${i+1}. ${t}`).join(' ')} Cómo vas a responder hoy: ${HOW[cfg.nivel-1]} Siempre puedes tocar Pausa, Repetir o Salir. Nadie te apura.`);
+ $('#kidBack').onclick=()=>{try{speechSynthesis.cancel();TTS?.stop();curAudio?.pause()}catch(e){}$('#kidOv').classList.remove('on');$('#role').classList.add('on')};
+}
+function adultInfo(){
+ const inClaude=!!window.claude?.use;
+ const pruebas=inClaude?'https://claude.ai/artifact/4bex25mnfozeCQqZ9Uyf6u':'pruebas.html';
+ $('#adultInfoP').innerHTML=`<h2>Guía para adultos</h2>
+ <p>El Almacén de práctica permite ensayar una compra en un almacén de barrio antes de hacerla en la vida real, de forma gradual, sin errores ni apuro.</p>
+ <h3>Cómo es una visita</h3>
+ <p>El niño o niña entra al almacén y conversa con ${esc(cfg.vendedor)} en 5 pasos: saludar, pedir (uno o más productos), responder "¿algo más?", pagar con monedas y billetes, y despedirse. Al salir hay un repaso de la conversación.</p>
+ <h3>Niveles de exigencia</h3>
+ <ol>${NIV.map(n=>`<li><b>${n.t}:</b> ${esc(n.d)}</li>`).join('')}</ol>
+ <p>En los niveles 4 a 6 siempre hay una salida más fácil ("Mejor lo digo bajito"), que queda anotada en el registro. Elijan el nivel con el terapeuta y súbanlo solo cuando el niño o niña se sienta cómodo.</p>
+ <h3>Cómo activar el modo con IA</h3>
+ <p>Con IA, ${esc(cfg.vendedor)} entiende lo que el niño dice o escribe y responde con naturalidad. Sin IA, usa frases preparadas y la práctica funciona igual.</p>
+ ${inClaude?`<div class="box">En claude.ai la IA se activa sola al abrir el enlace con tu cuenta, idealmente en Chrome. La primera vez el navegador pide permiso para la IA y el micrófono.</div>`:`<div class="box"><ol>
+ <li>Toca <b>Abrir configuración</b> (abajo).</li>
+ <li>En <b>Servidor propio</b>, la dirección ya viene escrita. Escribe el <b>código de acceso</b> que te entregó quien administra el juego.</li>
+ <li>Toca <b>Probar conexión</b>. Debe decir <b>"Conectado. IA: sí"</b>.</li>
+ <li>Revisa que <b>Don Luis con IA</b> esté marcado y toca <b>Guardar y cerrar</b>.</li>
+ <li>En la pantalla del almacén debe decir <b>"Don Luis conversa con IA (servidor propio)"</b>.</li></ol></div>`}
+ <h3>Micrófono y grabación</h3>
+ <p>Para hablar por micrófono, usen Chrome en Android o computador; el navegador pide permiso la primera vez. Sin micrófono, el niño puede tocar las frases o decirlas a su adulto. La grabación de audio se activa en la configuración y se borra al cerrar el repaso.</p>
+ <h3>Antes de usarlo con el niño o niña</h3>
+ <p>Revisen las respuestas de ${esc(cfg.vendedor)} con la <a href="${pruebas}" target="_blank" rel="noopener">lista de pruebas</a>, ajusten precios y nombre del negocio al almacén real, y elijan el nivel.</p>
+ <h3>Privacidad</h3>
+ <p>Con IA, lo que el niño dice o escribe se envía para generar la respuesta de ${esc(cfg.vendedor)}; no se guarda en el servidor. La configuración y el registro de prácticas quedan solo en este dispositivo.</p>
+ <p class="note">Durante el juego, la configuración también se abre manteniendo presionado el engranaje 2 segundos, para que el niño o niña no la abra por accidente.</p>
+ <button class="main" id="aiCfg">Abrir configuración</button><button class="sec" id="aiKid">Ir a la pantalla del niño o niña</button><button class="sec" id="aiBack">Volver</button>`;
+ $('#adultInfoOv').classList.add('on');
+ $('#aiCfg').onclick=()=>adult();
+ $('#aiKid').onclick=()=>{$('#adultInfoOv').classList.remove('on');kidInfo()};
+ $('#aiBack').onclick=()=>{$('#adultInfoOv').classList.remove('on');$('#role').classList.add('on')};
+}
+$('#goKid').onclick=()=>{$('#role').classList.remove('on');kidInfo()};
+$('#goAdult').onclick=()=>{$('#role').classList.remove('on');adultInfo()};
+$('#toRole').onclick=()=>{$('#start').classList.remove('on');$('#role').classList.add('on')};
+
 startInfo();controls();
 }
 </script>
