@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Almacén de práctica</title>
-<meta name="claude:search" content="Videollamada de práctica con un almacenero animado de un almacén de barrio. El jugador entra al almacén, saluda, señala un producto, pide con frases, el micrófono o el teclado, paga con monedas y billetes en pesos y se despide; el vendedor responde con IA y voz. Seis niveles graduales, pausa, repaso de la conversación y panel para adultos.">
+<meta name="claude:search" content="Práctica para ensayar una compra en el negocio del barrio, adaptable por el terapeuta con una ficha por niño o niña (negocio real, fotos, productos, frases, encargo, imprevistos) que se comparte con la familia. El jugador entra al almacén, saluda, señala un producto, pide con frases, el micrófono o el teclado, paga con monedas y billetes en pesos y se despide; el vendedor responde con IA y voz. Seis niveles graduales, pausa, repaso de la conversación y panel para adultos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap">
 <style>
@@ -16,6 +16,7 @@
    LAYOUT phone: bar, video, caption, phrases, round controls, all in one screen; wide: same column, centred */
 :root{color-scheme:dark;--bg:#0f1f1e;--panel:#18302e;--ink:#f4efe6;--soft:#b5c6c3;--line:#2c4a47;--teal:#2f8a83;--coral:#e2654d;--green:#2fb36b;--red:#e0483a;--wall1:#f7df9b;--wall2:#edc96d}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -145,6 +146,33 @@ audio{width:100%;margin-top:6px}
 .can li{background:var(--bg);border-radius:12px;padding:8px 12px;font-size:16px}
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#f4efe6;color:#0f1f1e;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9;width:max-content;max-width:90vw}
 .toast.on{opacity:1}
+#vend .hairF{display:none}#vend.f .hairF{display:inline}#vend.f .shirt{fill:#c45d7c}#vend.f .must{display:none}
+.vfoto{position:absolute;left:50%;top:8%;transform:translateX(-50%);width:min(46%,220px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:box-shadow .2s}
+.vfoto img{width:100%;height:100%;object-fit:cover;display:block}
+.video.speaking .vfoto{box-shadow:0 0 0 8px rgba(47,179,107,.55),0 8px 22px rgba(0,0,0,.35)}
+.front.photo{object-fit:cover;border-radius:18px;aspect-ratio:4/3;height:auto}
+.encs{background:#fffdf6;color:#1d2a2a!important;display:inline-block;border-radius:12px;padding:6px 14px;font-weight:700;margin-top:8px!important}
+.enc{font-size:15px;margin:0 0 6px}.enc span{background:var(--bg);border-radius:999px;padding:2px 10px;margin-right:4px;display:inline-block}.enc span.ok{background:var(--teal);text-decoration:line-through}
+#adultP details{border:2px solid var(--line);border-radius:16px;margin:10px 0;padding:0 14px}
+#adultP details[open]{padding-bottom:12px}
+#adultP summary{font:800 19px/1.2 "Baloo 2",sans-serif;padding:12px 0;cursor:pointer}
+#adultP details.prd{border-width:1px;border-radius:12px;margin:6px 0;background:var(--bg)}
+#adultP .prd summary{font:700 16px/1.2 Nunito,sans-serif;display:flex;align-items:center;gap:10px}
+#adultP .prd summary span.pr0{margin-left:auto;color:var(--soft)}
+.pi svg{width:36px;height:36px;display:block;background:#fbf4e6;border-radius:8px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px}
+.fld select,.fld textarea,.sp input{font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.fld textarea{min-height:84px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0}.opts label{display:flex;gap:6px;align-items:center}
+.opts input,.chk input{width:20px;height:20px}
+.chk{display:flex;gap:8px;align-items:center;margin:8px 0}
+.wal2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.wal2 label{display:grid;gap:2px;font-size:14px;color:var(--soft)}
+.wal2 input{font:inherit;padding:8px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.ph{display:flex;align-items:center;gap:10px;margin:8px 0}.ph img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:var(--bg)}.ph span{flex:1}
+.ph .sec,.row .sec.sm{width:auto;margin:0;min-height:40px;padding:0 14px;font-size:15px}
+.sp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.sp div{display:grid;gap:6px}
+.xbtn{background:var(--bg);border:0;border-radius:10px;width:40px;height:40px}
 @media(prefers-reduced-motion:reduce){#vend.speaking .mo,.breath,.dots span{animation:none}.front .door{transition:none}#vend.speaking .mo{opacity:1}.gear.hold::after{transition:none}}
 </style>
 </head>
@@ -168,18 +196,20 @@ audio{width:100%;margin-top:6px}
         <symbol id="p-chicle" viewBox="0 0 40 40"><rect x="9" y="16" width="22" height="12" rx="3" fill="#ff7aa8"/><rect x="9" y="20" width="22" height="4" fill="#fff" opacity=".7"/></symbol>
         <symbol id="p-bebida" viewBox="0 0 40 40"><path d="M17 5h6v5c4 3 6 6 6 11v15a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V21c0-5 2-8 6-11z" fill="#3aa36b"/><rect x="11" y="22" width="18" height="8" fill="#fff" opacity=".85"/><rect x="17" y="2" width="6" height="4" fill="#c0392b"/></symbol>
         <symbol id="p-huevos" viewBox="0 0 40 40"><ellipse cx="11" cy="21" rx="5" ry="6" fill="#f5ead7"/><ellipse cx="20" cy="20" rx="5" ry="6" fill="#fff5e6"/><ellipse cx="29" cy="21" rx="5" ry="6" fill="#f5ead7"/><rect x="4" y="22" width="32" height="13" rx="3" fill="#b9b2a3"/></symbol>
-        <symbol id="face" viewBox="160 70 80 80"><circle cx="176" cy="103" r="5" fill="#e0a97e"/><circle cx="224" cy="103" r="5" fill="#e0a97e"/><circle cx="200" cy="101" r="24" fill="#e0a97e"/><path d="M176 99a24 24 0 0 1 48 0c-6-8-14-11-24-11s-18 3-24 11z" fill="#4b3a2e"/><circle cx="191" cy="100" r="2.6" fill="#2a1d16"/><circle cx="209" cy="100" r="2.6" fill="#2a1d16"/><circle cx="186" cy="109" r="4" fill="#e7736a" opacity=".35"/><circle cx="214" cy="109" r="4" fill="#e7736a" opacity=".35"/><path d="M189 111q5.5-5 11 0q5.5-5 11 0q-5.5 5-11 1q-5.5 4-11-1z" fill="#4b3a2e"/></symbol>
+        <symbol id="face" viewBox="160 70 80 80"><circle cx="176" cy="103" r="5" fill="#e0a97e"/><circle cx="224" cy="103" r="5" fill="#e0a97e"/><circle cx="200" cy="101" r="24" fill="#e0a97e"/><path d="M176 99a24 24 0 0 1 48 0c-6-8-14-11-24-11s-18 3-24 11z" fill="#4b3a2e"/><circle cx="191" cy="100" r="2.6" fill="#2a1d16"/><circle cx="209" cy="100" r="2.6" fill="#2a1d16"/><circle cx="186" cy="109" r="4" fill="#e7736a" opacity=".35"/><circle cx="214" cy="109" r="4" fill="#e7736a" opacity=".35"/></symbol>
       </defs>
       <rect x="0" width="400" height="240" fill="url(#wall)"/>
       <rect width="400" height="8" fill="#23706b"/>
       <g id="shelves"></g>
-      <g transform="translate(150,14)"><rect width="100" height="28" rx="5" fill="#23706b"/><text x="50" y="20" text-anchor="middle" fill="#fff" font-family="'Baloo 2',sans-serif" font-size="16" font-weight="800">Almacén</text></g>
-      <g transform="translate(262,140) rotate(-4)"><rect width="58" height="24" fill="#ead3a6" stroke="#b9956a"/><text x="29" y="16.5" text-anchor="middle" fill="#b3261e" font-family="'Baloo 2',sans-serif" font-size="12" font-weight="800">Hay pan</text></g>
+      <g class="deco" transform="translate(150,14)"><rect width="100" height="28" rx="5" fill="#23706b"/><text x="50" y="20" text-anchor="middle" fill="#fff" font-family="'Baloo 2',sans-serif" font-size="16" font-weight="800">Almacén</text></g>
+      <g class="deco" transform="translate(262,140) rotate(-4)"><rect width="58" height="24" fill="#ead3a6" stroke="#b9956a"/><text x="29" y="16.5" text-anchor="middle" fill="#b3261e" font-family="'Baloo 2',sans-serif" font-size="12" font-weight="800">Hay pan</text></g>
       <g id="vend">
-        <rect x="162" y="128" width="76" height="64" rx="24" fill="#4a7fb5"/>
+        <path class="hairF" d="M174 96c-5 20-3 36 5 46h42c8-10 10-26 5-46z" fill="#4b3a2e"/>
+        <rect class="shirt" x="162" y="128" width="76" height="64" rx="24" fill="#4a7fb5"/>
         <rect x="179" y="140" width="42" height="52" rx="6" fill="#fff"/>
         <rect x="193" y="117" width="14" height="14" fill="#d79c70"/>
         <use href="#face" x="160" y="70" width="80" height="80"/>
+        <path class="must" d="M189 111q5.5-5 11 0q5.5-5 11 0q-5.5 5-11 1q-5.5 4-11-1z" fill="#4b3a2e"/>
         <path class="ms" d="M195 117q5 4 10 0" stroke="#7a3d2e" stroke-width="2" fill="none" stroke-linecap="round"/>
         <ellipse class="mo" cx="200" cy="118" rx="5" ry="3.6" fill="#7a3d2e"/>
         <ellipse cx="170" cy="174" rx="10" ry="7" fill="#e0a97e"/><ellipse cx="230" cy="174" rx="10" ry="7" fill="#e0a97e"/>
@@ -190,6 +220,7 @@ audio{width:100%;margin-top:6px}
       <g transform="translate(92,146)"><rect y="16" width="50" height="14" rx="3" fill="#cfd5d8"/><rect x="6" width="38" height="6" rx="3" fill="#aab3b8"/><rect x="22" y="6" width="6" height="10" fill="#aab3b8"/><rect x="11" y="19" width="28" height="8" rx="2" fill="#2d3b3f"/></g>
       <g id="counter"></g>
     </svg>
+    <div class="vfoto" id="vfoto" hidden><img id="vfotoImg" alt=""></div>
     <div class="me" id="me"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="8" fill="#8fd8cf"/><path d="M6 38c1-9 7-14 14-14s13 5 14 14z" fill="#8fd8cf"/></svg><b id="meName">Tú</b></div>
   </section>
   <section class="cap"><div class="sched" id="sched" aria-label="Pasos de la compra"></div><div class="lbl" id="capWho"></div><p id="cap" aria-live="polite"></p><p id="said"></p></section>
@@ -232,9 +263,11 @@ audio{width:100%;margin-top:6px}
     <circle cx="174" cy="104" r="3" fill="#ffd36b"/>
     <rect x="132" y="128" width="52" height="6" fill="#6f4a27"/>
   </svg>
+  <img class="front photo" id="frontImg" alt="Fachada del negocio" hidden>
   <h1 id="stTitle">Ir al almacén de Don Luis</h1>
   <p id="stShop">Almacén La Esquina</p>
   <p id="stLvl"></p>
+  <p class="encs" id="stEnc" hidden></p>
   <button class="answer" id="bAnswer"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4h11v17M15 6h4v15M2 21h20"/><circle cx="12" cy="13" r=".8" fill="#fff"/></svg>Entrar al almacén</button>
   <p class="note" id="stNote"></p>
   <button class="sec" id="toRole" style="max-width:260px">Volver al inicio</button>
@@ -254,45 +287,98 @@ const fmt=n=>'$'+Number(n).toLocaleString('es-CL');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const PROD=[
- {id:'pan',nombre:'Marraquetas (4)',frase:'cuatro marraquetas',k:['pan','marraqueta']},
- {id:'leche',nombre:'Leche',frase:'una leche',k:['leche']},
- {id:'jugo',nombre:'Jugo en caja',frase:'un jugo en caja',k:['jugo']},
- {id:'galletas',nombre:'Galletas',frase:'un paquete de galletas',k:['galleta']},
- {id:'chicle',nombre:'Chicle',frase:'un chicle',k:['chicle']},
- {id:'bebida',nombre:'Bebida chica',frase:'una bebida chica',k:['bebida']},
- {id:'huevos',nombre:'Huevos (6)',frase:'media docena de huevos',k:['huevo']}];
-const PRECIO={pan:800,leche:1200,jugo:500,galletas:900,chicle:200,bebida:1000,huevos:1600};
+const uid=()=>'p'+Math.random().toString(36).slice(2,8);
+const BUILT={pan:'Pan',leche:'Leche',jugo:'Jugo en caja',galletas:'Galletas',chicle:'Chicle',bebida:'Bebida',huevos:'Huevos'};
+const PROD0=[
+ {id:'pan',nombre:'Marraquetas (4)',frase:'cuatro marraquetas',precio:800,icono:'pan',otros:'pan, marraqueta'},
+ {id:'leche',nombre:'Leche',frase:'una leche',precio:1200,icono:'leche',otros:''},
+ {id:'jugo',nombre:'Jugo en caja',frase:'un jugo en caja',precio:500,icono:'jugo',otros:''},
+ {id:'galletas',nombre:'Galletas',frase:'un paquete de galletas',precio:900,icono:'galletas',otros:''},
+ {id:'chicle',nombre:'Chicle',frase:'un chicle',precio:200,icono:'chicle',otros:''},
+ {id:'bebida',nombre:'Bebida chica',frase:'una bebida chica',precio:1000,icono:'bebida',otros:''},
+ {id:'huevos',nombre:'Huevos (6)',frase:'media docena de huevos',precio:1600,icono:'huevos',otros:'huevo'}];
+const FRASES0={saludo:['Hola','Hola, buenas tardes','Bien, gracias'],pedir:['Quiero eso, por favor','¿Me vende {p}, por favor?','Quiero {p}, por favor'],fin:['No, eso no más, gracias','No, nada más'],chao:['Gracias, chao','Gracias, que esté bien']};
+const SORP0=[{q:'¿Quieres bolsita?',r:'Sí, por favor / No, gracias',on:true},{q:'¿Lo quieres heladito?',r:'Sí, gracias / No, así no más',on:true},{q:'¿Tienes sencillo?',r:'Sí / No, perdón',on:false},{q:'¿Cómo está tu mamá?',r:'Bien, gracias',on:false},{q:'¿Es para ti?',r:'Sí / No, es para mi mamá',on:false}];
 const NIV=[
  {t:'Mirar',d:'Tomás va al almacén y tú miras y escuchas.'},
  {t:'Tocar frases',d:'Tocas la frase que quieres decir, o la escribes.'},
  {t:'Bajito',d:'Eliges una frase y la dices bajito, o usas el micrófono.'},
  {t:'En voz alta',d:'Usas el micrófono o dices la frase en voz alta a tu adulto.'},
  {t:'Sin ayuda a la vista',d:'Hablas con el micrófono; las frases quedan escondidas por si las necesitas.'},
- {t:'Con sorpresas',d:'Como el nivel 5, y Don Luis hace alguna pregunta inesperada, como en la vida real.'}];
+ {t:'Con sorpresas',d:'Como el nivel 5, y pueden pasar imprevistos, como en la vida real.'}];
 const VIA={voz:'micrófono','voz-adulto':'en voz alta',bajito:'bajito',tarjeta:'tocó la frase',escrito:'escrito',demo:'Tomás'};
 const DEN=[10000,5000,2000,1000,500,100,50,10];
 const WAL={10000:0,5000:1,2000:1,1000:1,500:2,100:5,50:2,10:5};
 const MAXI=5;
-const total=()=>S.items.reduce((a,p)=>a+p.precio,0);
-const lista=items=>{const n=items.map(p=>p.nombre.replace(/ \(.*/,'').toLowerCase());return n.length>1?n.slice(0,-1).join(', ')+' y '+n[n.length-1]:n[0]||''};
-const DEF={nivel:3,tienda:'Almacén La Esquina',vendedor:'Don Luis',voz:true,ia:true,grabar:false,prods:{},servidor:'',codigo:''};
-const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??structuredClone(d)}catch(e){return structuredClone(d)}};
-let cfg={...DEF,...load('almacen.cfg.v1',DEF)};
-let log=load('almacen.log.v1',[]);
-const save=()=>{try{localStorage.setItem('almacen.cfg.v1',JSON.stringify(cfg));localStorage.setItem('almacen.log.v1',JSON.stringify(log))}catch(e){}};
-const prods=()=>PROD.map(p=>({...p,on:true,precio:PRECIO[p.id],...(cfg.prods[p.id]||{})})).filter(p=>p.on);
-if(!cfg.servidor&&window.ALMACEN?.servidor)cfg.servidor=window.ALMACEN.servidor;
-/* own server (Cloudflare Worker): the same AI and the same voice for everyone who has the code */
-const remote=()=>!!(cfg.servidor&&cfg.codigo);
-async function api(path,body,blob){const r=await fetch(cfg.servidor.replace(/\/$/,'')+path,{method:body?'POST':'GET',headers:{'content-type':'application/json','x-codigo':cfg.codigo},body:body?JSON.stringify(body):undefined});if(!r.ok){let m='';try{m=(await r.json()).error}catch(e){}throw new Error(m||('Error '+r.status))}return blob?r.blob():r.json()}
-let S=null,busy=false,curAudio=null,listening=false,heard='',lastV='',on={},cardOn={},timer=0,D=null,TTS=null,AI=null;
 
-/* shelves stamped with products */
-{const ids=PROD.map(p=>p.id);let s=7,g='';const r=()=>(s=s*16807%2147483647)/2147483647;
- for(const y of [72,124])for(const [a,b] of [[10,150],[250,392]]){g+=`<rect x="${a-4}" y="${y}" width="${b-a+8}" height="6" fill="#8a5a2b"/><rect x="${a-4}" y="${y+6}" width="${b-a+8}" height="3" fill="#000" opacity=".12"/>`;
-  for(let x=a;x<b-22;x+=26)g+=`<use href="#p-${ids[Math.floor(r()*ids.length)]}" x="${x}" y="${y-30}" width="30" height="30"/>`}
- $('#shelves').innerHTML=g}
+/* a "ficha" is everything the therapist adapts for one child; several can live on one device */
+const FDEF=()=>({id:uid(),alias:'Mi práctica',genero:'nino',edad:10,nivel:3,tienda:'Almacén La Esquina',vendedor:'Don Luis',vgen:'h',trato:'',saludo:'',fotoTienda:'',fotoInt:'',fotoVend:'',
+ productos:PROD0.map(p=>({...p,on:true,foto:''})),frases:structuredClone(FRASES0),empieza:'vendedor',pago:true,billetera:{...WAL},encargo:{modo:'libre',ids:[]},
+ sorp:{desde:6,agotado:false,lista:structuredClone(SORP0)},espera:0,ia:true,voz:true,grabar:false,log:[]});
+const isImg=v=>typeof v==='string'&&v.length<600000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
+const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+const int=(v,a,b,d)=>v!==''&&v!==null&&Number.isFinite(+v)?Math.min(b,Math.max(a,Math.round(+v))):d;
+function fix(f){
+ const d=FDEF();if(!f||typeof f!=='object')return d;
+ const o={...d,id:str(f.id,20).replace(/[^\w-]/g,'')||d.id,alias:str(f.alias,40).trim()||d.alias,genero:f.genero==='nina'?'nina':'nino',edad:int(f.edad,3,18,10),nivel:int(f.nivel,1,6,3),
+  tienda:str(f.tienda,40).trim()||d.tienda,vendedor:str(f.vendedor,30).trim()||d.vendedor,vgen:f.vgen==='m'?'m':'h',trato:str(f.trato,30).trim(),saludo:str(f.saludo,140).trim(),
+  fotoTienda:isImg(f.fotoTienda)?f.fotoTienda:'',fotoInt:isImg(f.fotoInt)?f.fotoInt:'',fotoVend:isImg(f.fotoVend)?f.fotoVend:'',
+  empieza:f.empieza==='nino'?'nino':'vendedor',pago:f.pago!==false,espera:[0,10,20,40].includes(+f.espera)?+f.espera:0,ia:f.ia!==false,voz:f.voz!==false,grabar:!!f.grabar};
+ if(Array.isArray(f.productos)&&f.productos.length){const seen=new Set();
+  o.productos=f.productos.slice(0,20).filter(p=>p&&typeof p==='object').map(p=>{let id=str(p.id,20).replace(/[^\w-]/g,'')||uid();while(seen.has(id))id=uid();seen.add(id);
+   return{id,nombre:str(p.nombre,40).trim()||'Producto',frase:str(p.frase,60).trim(),precio:int(p.precio,10,99990,1000),icono:str(p.icono,12),otros:str(p.otros,100),foto:isImg(p.foto)?p.foto:'',on:p.on!==false}})}
+ if(f.frases&&typeof f.frases==='object')for(const k in FRASES0)if(Array.isArray(f.frases[k])){const a=f.frases[k].map(x=>str(x,80).trim()).filter(Boolean).slice(0,6);if(a.length)o.frases[k]=a}
+ if(f.billetera&&typeof f.billetera==='object')for(const k of DEN)o.billetera[k]=int(f.billetera[k],0,20,0);
+ if(f.encargo&&typeof f.encargo==='object')o.encargo={modo:['libre','fijo','azar'].includes(f.encargo.modo)?f.encargo.modo:'libre',ids:(Array.isArray(f.encargo.ids)?f.encargo.ids:[]).filter(id=>o.productos.some(p=>p.id===id)).slice(0,MAXI)};
+ if(f.sorp&&typeof f.sorp==='object')o.sorp={desde:int(f.sorp.desde,2,6,6),agotado:!!f.sorp.agotado,lista:Array.isArray(f.sorp.lista)?f.sorp.lista.slice(0,12).filter(s=>s&&typeof s==='object').map(s=>({q:str(s.q,80),r:str(s.r,80),on:s.on!==false})):d.sorp.lista};
+ if(Array.isArray(f.log))o.log=f.log.slice(0,200).filter(l=>l&&typeof l==='object').map(l=>({fecha:str(l.fecha,40),nivel:int(l.nivel,1,6,1),producto:str(l.producto,200),completo:!!l.completo,dur:int(l.dur,0,99999,0),voz:int(l.voz,0,999,0),bajito:int(l.bajito,0,999,0),tarjeta:int(l.tarjeta,0,999,0),escrito:int(l.escrito,0,999,0),pausas:int(l.pausas,0,999,0),bajadas:Array.isArray(l.bajadas)?l.bajadas.map(x=>str(x,20)).slice(0,20):[],ia:!!l.ia}));
+ return o}
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+let dev={servidor:'',codigo:'',activa:'',...load('almacen.dev.v1',{})};
+let fichas=load('almacen.fichas.v1',null);
+if(!Array.isArray(fichas)||!fichas.length){ /* first run of this version: bring the earlier settings and log along */
+ const old=load('almacen.cfg.v1',null),f=FDEF();
+ if(old&&typeof old==='object'){Object.assign(f,{nivel:old.nivel,tienda:old.tienda,vendedor:old.vendedor,voz:old.voz,ia:old.ia,grabar:old.grabar});
+  if(old.prods)f.productos.forEach(p=>{const o=old.prods[p.id];if(o){if(typeof o.on==='boolean')p.on=o.on;if(o.precio)p.precio=o.precio}});
+  if(!dev.servidor)dev.servidor=old.servidor||'';if(!dev.codigo)dev.codigo=old.codigo||''}
+ f.log=load('almacen.log.v1',[]);fichas=[f]}
+fichas=fichas.map(fix);
+let cfg=fichas.find(f=>f.id===dev.activa)||fichas[0];dev.activa=cfg.id;
+if(!dev.servidor&&window.ALMACEN?.servidor)dev.servidor=window.ALMACEN.servidor;
+function save(){try{localStorage.setItem('almacen.fichas.v1',JSON.stringify(fichas));localStorage.setItem('almacen.dev.v1',JSON.stringify(dev));return true}catch(e){toast('No queda espacio en este dispositivo. Usa menos fotos o borra fichas que no uses.');return false}}
+
+const gx=(m,f)=>cfg.genero==='nina'?f:m;
+const nom=p=>p.nombre.replace(/ \(.*/,'').toLowerCase();
+const fr=p=>p.frase||nom(p);
+const STOP=new Set(['del','las','los','con','una','uno','unos','unas','caja','chica','chico','grande','paquete','bolsa','media','docena','para','por','favor','que']);
+const keys=p=>[...new Set(norm(p.nombre+','+(p.otros||'')).replace(/\(.*?\)/g,' ').split(/[^a-z0-9]+/).filter(w=>w.length>=3&&!STOP.has(w)).map(w=>w.length>4?w.replace(/s$/,''):w))];
+const prods=()=>cfg.productos.filter(p=>p.on).map(p=>({...p,k:keys(p)}));
+const byId=id=>prods().find(p=>p.id===id);
+const total=()=>S.items.reduce((a,p)=>a+p.precio,0);
+const lista=items=>{const n=items.map(nom);return n.length>1?n.slice(0,-1).join(', ')+' y '+n[n.length-1]:n[0]||''};
+function ico(p,x,y,w,h){
+ if(isImg(p.foto))return`<image href="${p.foto}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`;
+ if(BUILT[p.icono])return`<use href="#p-${p.icono}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+ return`<text x="${x+w/2}" y="${y+h*.8}" font-size="${h*.75}" text-anchor="middle">${esc(p.icono||'🛍️')}</text>`}
+const icoBox=p=>`<svg viewBox="0 0 40 40">${ico(p,0,0,40,40)}</svg>`;
+
+/* own server (Cloudflare Worker): the same AI and the same voice for everyone who has the code */
+const remote=()=>!!(dev.servidor&&dev.codigo);
+async function api(path,body,blob){const r=await fetch(dev.servidor.replace(/\/$/,'')+path,{method:body?'POST':'GET',headers:{'content-type':'application/json','x-codigo':dev.codigo},body:body?JSON.stringify(body):undefined});if(!r.ok){let m='';try{m=(await r.json()).error}catch(e){}throw new Error(m||('Error '+r.status))}return blob?r.blob():r.json()}
+let S=null,busy=false,curAudio=null,listening=false,heard='',lastV='',on={},cardOn={},timer=0,D=null,TTS=null,AI=null,encHoy=[],idleT=0;
+
+/* the shop: the child's own products on the shelves, and the real place when there are photos */
+function renderShop(){
+ const ps=prods();let s=7,g='';const r=()=>(s=s*16807%2147483647)/2147483647;
+ if(isImg(cfg.fotoInt))g=`<image href="${cfg.fotoInt}" x="70" y="8" width="260" height="170" preserveAspectRatio="xMidYMid slice"/>`;
+ else if(ps.length)for(const y of [72,124])for(const [a,b] of [[10,150],[250,392]]){g+=`<rect x="${a-4}" y="${y}" width="${b-a+8}" height="6" fill="#8a5a2b"/><rect x="${a-4}" y="${y+6}" width="${b-a+8}" height="3" fill="#000" opacity=".12"/>`;
+  for(let x=a;x<b-22;x+=26)g+=ico(ps[Math.floor(r()*ps.length)],x,y-30,30,30)}
+ $('#shelves').innerHTML=g;
+ document.querySelectorAll('.deco').forEach(e=>e.style.display=isImg(cfg.fotoInt)?'none':'');
+ const vf=isImg(cfg.fotoVend);$('#vfoto').hidden=!vf;$('#vend').style.display=vf?'none':'';if(vf)$('#vfotoImg').src=cfg.fotoVend;
+ $('#vend').classList.toggle('f',cfg.vgen==='m');
+ const ft=isImg(cfg.fotoTienda);$('#frontImg').hidden=!ft;$('svg.front').style.display=ft?'none':'';if(ft)$('#frontImg').src=cfg.fotoTienda;
+}
 
 /* platform capabilities: each lights up when it resolves; the game works without them */
 function setupD(d){D=d;if(!d)return;
@@ -316,8 +402,8 @@ if(window.claude?.use){
  claude.use('sample').then(a=>{AI=a;startInfo()}).catch(()=>{});
 }else setupD(webDictation());
 
-const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),3200)};
-const talk=v=>$('#vend').classList.toggle('speaking',v);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),3200)}
+const talk=v=>{$('#vend').classList.toggle('speaking',v);$('.video').classList.toggle('speaking',v)};
 /* numbers are spoken as Spanish words, so no voice reads them in English */
 const U='cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve'.split(' ');
 const T=',,,treinta,cuarenta,cincuenta,sesenta,setenta,ochenta,noventa'.split(',');
@@ -328,36 +414,49 @@ const words=n=>{n=Math.round(n);if(n>=1e6)return String(n);const k=Math.floor(n/
 const forSpeech=t=>t.replace(/\$\s?(\d{1,3}(?:\.\d{3})+|\d+)/g,(m,n)=>words(+n.replace(/\./g,''))+' pesos').replace(/\b(\d{1,3}(?:\.\d{3})+|\d+)\b/g,m=>words(+m.replace(/\./g,'')));
 function sysSpeak(t){return new Promise(res=>{if(!('speechSynthesis' in window))return res();try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(forSpeech(t));u.lang='es-CL';const vs=speechSynthesis.getVoices();const v=vs.find(v=>v.lang==='es-CL')||vs.find(v=>v.lang.startsWith('es'));if(v)u.voice=v;u.rate=.9;u.onend=u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,9000)}catch(e){res()}})}
 async function playBlob(b){const u=URL.createObjectURL(b);const a=new Audio(u);curAudio=a;try{await a.play();await new Promise(r=>{a.onended=a.onerror=a.onpause=r})}finally{URL.revokeObjectURL(u);curAudio=null}}
-async function speak(t){talk(true);try{if(cfg.voz&&remote()){try{return await playBlob(await api('/tts',{texto:forSpeech(t)},true))}catch(e){}}if(!cfg.voz)await wait(Math.min(3500,700+t.length*45));else if(TTS){try{await TTS.speak(forSpeech(t),{language:'es',rate:.95})}catch(e){if(e?.code==='not_granted')TTS=null;await sysSpeak(t)}}else await sysSpeak(t)}finally{talk(false)}}
+async function speak(t){talk(true);try{if(cfg.voz&&remote()){try{return await playBlob(await api('/tts',{texto:forSpeech(t),vgen:cfg.vgen},true))}catch(e){}}if(!cfg.voz)await wait(Math.min(3500,700+t.length*45));else if(TTS){try{await TTS.speak(forSpeech(t),{language:'es',rate:.95})}catch(e){if(e?.code==='not_granted')TTS=null;await sysSpeak(t)}}else await sysSpeak(t)}finally{talk(false)}}
 async function vSay(t){lastV=t;S&&S.hist.push({who:'v',text:t});$('#capWho').textContent=cfg.vendedor;$('#cap').textContent=t;await speak(t)}
 function thinking(){$('#capWho').textContent=cfg.vendedor;$('#cap').innerHTML='<span class="dots" aria-label="Pensando"><span></span><span></span><span></span></span>'}
-const setCounter=()=>{$('#counter').innerHTML=(S?.items||[]).map((p,i)=>`<use href="#p-${p.id}" x="${150+i*22}" y="136" width="40" height="40"/>`).join('')};
+const setCounter=()=>{$('#counter').innerHTML=(S?.items||[]).map((p,i)=>ico(p,150+i*22,136,40,40)).join('')};
+
+/* the shopping errand: fixed by the therapist, drawn at random, or none */
+function newEnc(){const ps=prods(),e=cfg.encargo;
+ if(e.modo==='fijo')encHoy=e.ids.filter(id=>ps.some(p=>p.id===id));
+ else if(e.modo==='azar'&&ps.length){const sh=[...ps].sort(()=>Math.random()-.5);encHoy=sh.slice(0,1+Math.floor(Math.random()*Math.min(2,ps.length))).map(p=>p.id)}
+ else encHoy=[]}
+const encTxt=ids=>lista(ids.map(byId).filter(Boolean));
+const nextEnc=()=>{if(!S)return null;const id=S.enc.find(id=>!S.items.some(p=>p.id===id)&&id!==S.agot);return id?byId(id):null};
 
 function startInfo(){$('#stTitle').textContent=`Ir al almacén de ${cfg.vendedor}`;$('#stShop').textContent=cfg.tienda;const n=NIV[cfg.nivel-1];$('#stLvl').textContent=`Nivel ${cfg.nivel}: ${n.t}`;
  $('#vName').textContent=cfg.vendedor;$('#sName').textContent=cfg.tienda;$('#kbName').textContent=cfg.vendedor;
- $('#stNote').textContent=(remote()&&cfg.ia?'Don Luis conversa con IA (servidor propio).':AI&&cfg.ia?'Don Luis conversa con IA.':'Don Luis usa frases preparadas.')+(D?' Micrófono disponible.':'')}
+ $('#stEnc').hidden=!encHoy.length;$('#stEnc').textContent=encHoy.length?`Tu encargo: ${encTxt(encHoy)}`:'';
+ $('#stNote').textContent=(remote()&&cfg.ia?`${cfg.vendedor} conversa con IA (servidor propio).`:AI&&cfg.ia?`${cfg.vendedor} conversa con IA.`:`${cfg.vendedor} usa frases preparadas.`)+(D?' Micrófono disponible.':'');
+ renderShop()}
 
-/* the AI plays Don Luis; the game keeps the order of the purchase */
-const PASO_TXT={
- saludo:()=>'El niño te acaba de saludar o responder. Salúdalo de vuelta con cariño y pregúntale qué va a llevar. avanzar=true.',
- pedir:()=>`Identifica qué producto pide.${S.point?` Está señalando: ${S.point.nombre} (id ${S.point.id}); "eso" o "esto" es ese producto.`:''} Si lo identificas, pon su id en "producto", confírmalo ("Ya, ${'una leche'}.") y pregunta "¿Algo más?". Si pide algo que no tienes, di amablemente que no te queda y nombra dos productos que sí tienes. Si no se entiende, ofrece dos opciones.`,
- mas:()=>`Ya lleva: ${lista(S.items)}. Preguntaste "¿Algo más?". Si pide otro producto de la lista${S.point?` (está señalando: ${S.point.nombre}, id ${S.point.id})`:''}, pon su id en "producto", confírmalo ("Ya, un chicle.") y vuelve a preguntar "¿Algo más?", con avanzar=false.${S.items.length>=MAXI?' Ya lleva el máximo de hoy: dile con cariño que con eso estamos listos, avanzar=true.':''} Si pide algo que no vendes, dile amablemente que no te queda, nombra uno o dos productos que sí tienes y pregunta si quiere algo más, avanzar=false. Si dice que no o que es todo, responde solo algo breve como "Ya, perfecto." con avanzar=true (el juego dirá el total).`+(S.nivel>=6&&!S.sorpresa?' Además, antes de cerrar haz UNA pregunta sencilla de la vida real (por ejemplo "¿Quieres bolsita?" o "¿Lo quieres heladito?") con avanzar=false, y pon en "sugerencias" dos respuestas cortas posibles. Cuando conteste, di "Ya, perfecto." con avanzar=true.':''),
- chao:()=>'El niño se está despidiendo. Despídete con cariño en pocas palabras. avanzar=true.'};
+/* the AI plays the shopkeeper; the game keeps the order of the purchase */
+const prodsAI=()=>prods().filter(p=>p.id!==S.agot);
+function pasoTxt(){
+ if(S.spAsk)return `Le preguntaste "${S.sp.q}". Responde muy breve y amable a lo que contestó (por ejemplo "Ya, perfecto."), sin preguntar nada más. avanzar=true.`;
+ return{
+ saludo:'El niño te acaba de saludar o responder. Salúdalo de vuelta con cariño y pregúntale qué va a llevar. avanzar=true.',
+ pedir:`Identifica qué producto pide.${S.point?` Está señalando: ${S.point.nombre} (id ${S.point.id}); "eso" o "esto" es ese producto.`:''} Si lo identificas, pon su id en "producto", confírmalo (por ejemplo "Ya, una leche.") y pregunta "¿Algo más?". Si pide algo que no tienes, di amablemente que no te queda y nombra dos productos que sí tienes. Si no se entiende, ofrece dos opciones.`,
+ mas:`Ya lleva: ${lista(S.items)}. Preguntaste "¿Algo más?". Si pide otro producto de la lista${S.point?` (está señalando: ${S.point.nombre}, id ${S.point.id})`:''}, pon su id en "producto", confírmalo (por ejemplo "Ya, un chicle.") y vuelve a preguntar "¿Algo más?", con avanzar=false.${S.items.length>=MAXI?' Ya lleva el máximo de hoy: dile con cariño que con eso estamos listos, avanzar=true.':''} Si pide algo que no vendes, dile amablemente que no te queda, nombra uno o dos productos que sí tienes y pregunta si quiere algo más, avanzar=false. Si dice que no o que es todo, responde solo algo breve como "Ya, perfecto." con avanzar=true (el juego dirá el total).`,
+ chao:'El niño se está despidiendo. Despídete con cariño en pocas palabras. avanzar=true.'}[S.paso]}
 async function aiTurn(text){
- if(remote())return clean(await api('/chat',{vendedor:cfg.vendedor,tienda:cfg.tienda,paso:S.paso,nivel:S.nivel,sorpresa:S.nivel>=6&&!S.sorpresa,apuntando:S.point?{id:S.point.id}:null,llevando:S.items.map(p=>p.id),productos:prods().map(p=>({id:p.id,nombre:p.nombre,precio:p.precio})),historial:S.hist.slice(-10).map(h=>({who:h.who,text:h.text}))}));
- const list=prods().map(p=>`${p.id}: ${p.nombre} ${fmt(p.precio)}`).join('; ');
- const hist=S.hist.slice(-8).map(h=>(h.who==='v'?cfg.vendedor:'Niño')+': '+h.text).join('\n');
- const prompt=`Eres "${cfg.vendedor}", el almacenero de "${cfg.tienda}", un almacén de barrio en Chile. Estás en una videollamada de práctica con un niño de 10 años que está aprendiendo a hacer compras con calma.
+ if(remote())return clean(await api('/chat',{vendedor:cfg.vendedor,tienda:cfg.tienda,vgen:cfg.vgen,nino:{genero:cfg.genero,edad:cfg.edad},trato:cfg.trato,paso:S.paso,pregunta:S.spAsk?S.sp.q:null,nivel:S.nivel,apuntando:S.point?{id:S.point.id}:null,llevando:S.items.map(p=>p.id),productos:prodsAI().map(p=>({id:p.id,nombre:p.nombre,precio:p.precio})),historial:S.hist.slice(-10).map(h=>({who:h.who,text:h.text}))}));
+ const list=prodsAI().map(p=>`${p.id}: ${p.nombre} ${fmt(p.precio)}`).join('; ');
+ const hist=S.hist.slice(-8).map(h=>(h.who==='v'?cfg.vendedor:gx('Niño','Niña'))+': '+h.text).join('\n');
+ const prompt=`Eres "${cfg.vendedor}", ${cfg.vgen==='m'?'la almacenera':'el almacenero'} de "${cfg.tienda}", un negocio de barrio en Chile. Atiendes a ${gx('un niño','una niña')} de ${cfg.edad} años que está practicando cómo hacer compras con calma. Actúa como en la vida real.
 Reglas:
-- Español de Chile, cálido, sencillo y sin garabatos. Máximo 18 palabras en "respuesta".
+- Español de Chile, cálido, sencillo y sin garabatos. Máximo 18 palabras en "respuesta".${cfg.trato?` Puedes llamar${gx('lo','la')} "${cfg.trato}".`:''}
 - Nunca presiones, nunca corrijas cómo habla, nunca digas que algo está mal. Si no entiendes, ofrece opciones amables.
 - No preguntes datos personales (nombre, colegio, dirección) y no hables de otros temas: solo la compra.
-- Si el niño dice que tiene vergüenza, miedo, que no sabe o que no quiere hablar: valida con calma ("Tranquilo, no hay apuro"), recuérdale que también puede señalar, y no avances. Nunca insistas.
+- Si dice que tiene vergüenza, miedo, que no sabe o que no quiere hablar: valida con calma ("${gx('Tranquilo','Tranquila')}, no hay apuro"), recuérdale que también puede señalar, y no avances. Nunca insistas.
 - Si dice algo fuera del tema, responde muy breve y con cariño, y vuelve a la compra. Si dice un garabato, no lo retes: sigue amable.
-- Nunca hables de su forma de hablar, de terapia ni de dificultades. Trátalo como a cualquier cliente del almacén.
+- Nunca hables de su forma de hablar, de terapia ni de dificultades. Trátalo como a cualquier cliente.
 - Entiende expresiones chilenas (luca = $1.000, al tiro, po, cachai). Si el texto viene del micrófono con errores, interpreta la intención más probable.
 - Productos disponibles (solo estos): ${list}.
-- Paso actual: ${S.paso}. ${PASO_TXT[S.paso]()}
+- Paso actual: ${S.paso}. ${pasoTxt()}
 Conversación hasta ahora:
 ${hist}
 Responde SOLO con JSON: {"respuesta":"lo que dices","producto":"id o null","avanzar":true,"sugerencias":[]}`;
@@ -367,68 +466,90 @@ function clean(r){
  if(!r||typeof r.respuesta!=='string')return null;
  return{respuesta:r.respuesta.slice(0,220),producto:typeof r.producto==='string'?r.producto:null,avanzar:r.avanzar!==false,sugerencias:Array.isArray(r.sugerencias)?r.sugerencias.filter(x=>typeof x==='string'&&x.length<60).slice(0,3):[]};
 }
-function findProd(text){const t=norm(text);return prods().find(p=>p.k.some(k=>t.includes(k)))||null}
+/* the product named last wins ("una leche… no, mejor un jugo"), and what ran out only if nothing else was named */
+function findProd(text){const t=norm(text);let best=null,at=-1;for(const p of prods()){const i=Math.max(...p.k.map(k=>t.lastIndexOf(k)));if(i<0)continue;const sc=i+(p.id===S?.agot?-1e4:0);if(sc>at){at=sc;best=p}}return best}
+const pointed=text=>S.point&&/\b(eso|esto|ese|esa|este|esta)\b/.test(norm(text))?S.point:null;
 function localTurn(text){
- if(S.paso==='saludo')return{respuesta:'¡Qué bueno verte! ¿Qué vas a llevar?'};
- if(S.paso==='pedir'){const p=findProd(text)||(S.point&&/\b(eso|esto|ese|esa|este|esta)\b/.test(norm(text))?S.point:null);
-  if(p)return{producto:p.id,respuesta:`Ya, ${p.frase}. ¿Algo más?`};
-  return{respuesta:`Tengo ${prods().slice(0,3).map(p=>p.nombre.replace(/ \(.*/,'').toLowerCase()).join(', ')} y más. ¿Qué te doy?`}}
- if(S.paso==='mas'){const p=findProd(text)||(S.point&&/\b(eso|esto|ese|esa|este|esta)\b/.test(norm(text))?S.point:null);
-  if(p&&S.items.length<MAXI)return{producto:p.id,respuesta:`Ya, ${p.frase}. ¿Algo más?`,avanzar:false};
+ const tr=cfg.trato?', '+cfg.trato:'';
+ if(S.paso==='saludo')return{respuesta:S.hist.some(h=>h.who==='v')?`¡Qué bueno verte${tr}! ¿Qué vas a llevar?`:`¡Hola${tr}! ¿Qué vas a llevar?`};
+ if(S.paso==='pedir'){const p=findProd(text)||pointed(text);
+  if(p)return{producto:p.id,respuesta:`Ya, ${fr(p)}. ¿Algo más?`};
+  return{respuesta:`Tengo ${prodsAI().slice(0,3).map(nom).join(', ')} y más. ¿Qué te doy?`}}
+ if(S.paso==='mas'){if(S.spAsk)return{respuesta:'Ya, perfecto.',avanzar:true};
+  const p=findProd(text)||pointed(text);
+  if(p&&S.items.length<MAXI)return{producto:p.id,respuesta:`Ya, ${fr(p)}. ¿Algo más?`,avanzar:false};
   if(/\b(no|nada|todo|listo)\b/.test(norm(text))||S.items.length>=MAXI)return{respuesta:'Ya, perfecto.',avanzar:true};
   return{respuesta:'Eso no me queda. ¿Quieres algo más?',avanzar:false}}
  return{respuesta:'¡Chao! Que te vaya súper bien.'};
 }
+function add(f){S.items.push(f);S.point=null;setCounter()}
 async function handle(text,via){
- if(busy||!S)return;busy=true;controls();
+ if(busy||!S)return;idleClear();busy=true;controls();
  S.hist.push({who:'tu',text,via});S.cnt[via]=(S.cnt[via]||0)+1;S.stepTurns++;
  $('#said').textContent='Tú: '+text;
  const p=S.paso;let r=null;
  if((remote()||AI)&&cfg.ia&&S.nivel>1){thinking();try{r=await aiTurn(text)}catch(e){if(e?.code==='not_granted')AI=null}}
  if(!S)return;
  if(!r)r=localTurn(text);
- let say=r.respuesta,next=p;
+ let say=r.respuesta,next=p,sug=r.sugerencias&&r.sugerencias.length?r.sugerencias:null;
+ /* something ran out: a planned surprise, decided by the game and not by the AI */
+ const outOf=f=>{if(!f)return null;
+  if(f.id===S.agot){say=`No me ${/s$/.test(nom(f))?'quedan':'queda'} ${nom(f)} hoy. ¿Quieres otra cosa?`;sug=null;return null}
+  if(S.sp?.agotado&&!S.spDone){S.spDone=true;S.agot=f.id;say=`Uy, justo no me ${/s$/.test(nom(f))?'quedan':'queda'} ${nom(f)}. ¿Quieres otra cosa?`;sug=null;return null}
+  return f};
  if(p==='saludo')next='pedir';
  else if(p==='pedir'){
-  const found=prods().find(x=>x.id===r.producto)||findProd(text)||(S.point&&/\b(eso|esto|ese|esa|este|esta)\b/.test(norm(text))?S.point:null);
-  if(found){S.items.push(found);S.point=null;setCounter();next='mas';if(!r.producto)say=`Ya, ${found.frase}. ¿Algo más?`}
+  const g=prods().find(x=>x.id===r.producto)||findProd(text)||pointed(text),f=outOf(g);
+  if(f){add(f);next='mas';if(!r.producto)say=`Ya, ${fr(f)}. ¿Algo más?`}else if(g)S.point=null;
  }
  else if(p==='mas'){
-  const found=S.items.length<MAXI&&(prods().find(x=>x.id===r.producto)||(!r.producto&&(findProd(text)||(S.point&&/\b(eso|esto|ese|esa|este|esta)\b/.test(norm(text))?S.point:null))));
-  if(found){S.items.push(found);S.point=null;S.stepTurns=0;setCounter();if(!r.producto)say=`Ya, ${found.frase}. ¿Algo más?`}
-  else if(r.avanzar||S.stepTurns>=4||S.items.length>=MAXI)next='pagar';
-  else if(!/no me queda|no tengo|no vendo/i.test(say))S.sorpresa=true}
+  if(S.spAsk){S.spAsk=false;next='pagar';sug=null;if(!say||/\?/.test(say))say='Ya, perfecto.'}
+  else{
+   const g=S.items.length<MAXI?(prods().find(x=>x.id===r.producto)||(!r.producto?(findProd(text)||pointed(text)):null)):null,f=outOf(g);
+   if(f){add(f);S.stepTurns=0;if(!r.producto)say=`Ya, ${fr(f)}. ¿Algo más?`}
+   else if(g){S.point=null;S.stepTurns=0}
+   else if(r.avanzar||S.stepTurns>=4||S.items.length>=MAXI){
+    if(S.sp&&!S.sp.agotado&&!S.spDone){S.spDone=true;S.spAsk=true;say=S.sp.q;sug=S.sp.r.split('/').map(x=>x.trim()).filter(Boolean);if(!sug.length)sug=['Sí, gracias','No, gracias']}
+    else next='pagar'}
+  }
+ }
  else if(p==='chao')next='fin';
  if(next==='pagar')say=(say?say+' ':'')+`Son ${fmt(total())}.`;
- S.sug=r.sugerencias&&r.sugerencias.length?r.sugerencias:null;
+ S.sug=sug;
  if(next!==p){S.paso=next;S.stepTurns=0}
- if(!S)return;
  await vSay(say);
  busy=false;
+ if(!S)return;
  if(next==='fin'){await wait(600);return endCall(true)}
  controls();tools();
 }
 
+/* the child's phrases come from the ficha, so they are the words this child would really use */
 function chips(){
- if(S.paso==='saludo')return['Hola','Hola, buenas tardes','Bien, gracias'];
- if(S.paso==='pedir')return S.point?['Quiero eso, por favor',`¿Me vende ${S.point.frase}, por favor?`,`Quiero ${S.point.frase}, por favor`]:[];
- if(S.paso==='mas')return S.sug||[...(S.point?['También quiero eso',`¿Me vende también ${S.point.frase}?`]:[]),'No, eso no más, gracias','No, nada más'];
- return['Gracias, chao','Gracias, que esté bien'];
+ const F=cfg.frases,tg=S.point||(S.paso==='pedir'||S.paso==='mas'?nextEnc():null);
+ const fill=a=>a.filter(t=>(!/\{p\}/.test(t)||tg)&&(!/\beso\b/i.test(t)||S.point)).map(t=>t.replace(/\{p\}/g,tg?fr(tg):''));
+ if(S.paso==='saludo')return S.hist.some(h=>h.who==='v')?F.saludo:F.saludo.filter(t=>!/^bien\b/i.test(norm(t)));
+ if(S.paso==='pedir')return fill(F.pedir);
+ if(S.paso==='mas')return S.sug||[...(S.items.length<MAXI?fill(F.pedir):[]),...F.fin];
+ return F.chao;
 }
 const HINT=['','Toca una frase para decirla.','Elige una frase y dila bajito, o usa el micrófono.','Usa el micrófono, o elige una frase y dila en voz alta.','Habla con el micrófono cuando quieras.','Habla con el micrófono cuando quieras.'];
 function tools(){
  if(!S||busy){act('');return}
  const L=S.nivel;
  if(S.paso==='pagar')return pay();
- if(L===1)return act(`<p class="hint">Tomás está practicando. Mira y escucha; tú decides cuándo seguir.</p><button class="main" data-next>Siguiente</button>`,{next:demo});
  let h='';
- if(S.paso==='pedir'||(S.paso==='mas'&&!S.sug&&S.items.length<MAXI))h+=`<p class="hint">${S.paso==='pedir'?'Toca un producto para señalarlo:':'¿Quieres algo más? Puedes señalar otro producto:'}</p><div class="shelf">${prods().map(p=>`<button class="pt${S.point?.id===p.id?' sel':''}" data-pt="${p.id}"><svg viewBox="0 0 40 40"><use href="#p-${p.id}"/></svg>${esc(p.nombre)}<span>${fmt(p.precio)}</span></button>`).join('')}</div>`;
+ if(S.enc.length&&(S.paso==='pedir'||S.paso==='mas'))h+=`<p class="enc">Tu encargo: ${S.enc.map(id=>{const p=byId(id);return p?`<span class="${S.items.some(i=>i.id===id)?'ok':''}">${esc(nom(p))}</span>`:''}).join('')}</p>`;
+ if(L===1)return act(h+`<p class="hint">Tomás está practicando. Mira y escucha; tú decides cuándo seguir.</p><button class="main" data-next>Siguiente</button>`,{next:demo});
+ if(S.paso==='saludo'&&!S.hist.length)h+=`<p class="hint"><b>Te toca saludar a ${esc(cfg.vendedor)}.</b></p>`;
+ if(S.paso==='pedir'||(S.paso==='mas'&&!S.sug&&S.items.length<MAXI))h+=`<p class="hint">${S.paso==='pedir'?'Toca un producto para señalarlo:':'¿Quieres algo más? Puedes señalar otro producto:'}</p><div class="shelf">${prods().map(p=>`<button class="pt${S.point?.id===p.id?' sel':''}" data-pt="${p.id}">${icoBox(p)}${esc(p.nombre)}<span>${fmt(p.precio)}</span></button>`).join('')}</div>`;
  const c=chips();
  if(c.length){
   if(L>=5&&!S.help)h+=`<p class="hint">${HINT[L-1]}</p><button class="sec" data-help>Ver frases de ayuda</button>`;
   else h+=`<p class="hint">${HINT[L-1]}${!D&&L>=3?' (Sin micrófono: dila a tu adulto y toca la frase.)':''}</p><div class="chips">${c.map((x,i)=>`<button class="chip" data-c="${i}">${esc(x)}</button>`).join('')}</div>`;
  }
- act(h,{pt:b=>{S.point=prods().find(p=>p.id===b.dataset.pt);tools()},help:()=>{S.help=true;tools()},c:b=>chip(c[+b.dataset.c])});
+ act(h,{pt:b=>{S.point=byId(b.dataset.pt);tools()},help:()=>{S.help=true;tools()},c:b=>chip(c[+b.dataset.c])});
+ idleArm();
 }
 function act(html,h){$('#tools').innerHTML=html;on=h||{}}
 $('#tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;for(const k in on)if(b.hasAttribute('data-'+k)){on[k](b);return}});
@@ -441,12 +562,24 @@ function chip(t){
  card(t,`Dilo en voz alta a tu adulto.`,[{t:'Lo dije',m:1,f:()=>handle(t,'voz-adulto')},{t:'Mejor lo digo bajito',f:()=>{down();handle(t,'bajito')}}]);
 }
 function demo(){
- if(S.paso==='pedir'&&!S.point){const ps=prods();S.point=ps[Math.floor(Math.random()*ps.length)]}
- const c=chips();handle(S.paso==='pedir'?c[1]:c[0],'demo');
+ if(S.paso==='pedir'&&!S.point){const ps=prods();S.point=nextEnc()||ps[Math.floor(Math.random()*ps.length)]}
+ const c=chips();handle(S.paso==='pedir'?(c.find(x=>!/\beso\b/i.test(x))||c[0]):c[0],'demo');
 }
+/* when the child stays silent, the shopkeeper waits and then offers help once, calmly */
+function idleClear(){clearTimeout(idleT)}
+function idleArm(){idleClear();if(!S||busy||!cfg.espera||S.nivel<2||!['saludo','pedir','mas'].includes(S.paso)||S.waited[S.paso]||S.sug)return;
+ idleT=setTimeout(async()=>{
+  if(!S||busy||S.paso==='pagar')return;
+  if(listening||['#pauseOv','#kbOv','#cardOv','#adultOv'].some(s=>$(s).classList.contains('on')))return idleArm();
+  S.waited[S.paso]=true;busy=true;controls();act('');
+  const tr=cfg.trato?', '+cfg.trato:'';
+  const t={saludo:S.hist.length?`${gx('Tranquilo','Tranquila')}, no hay apuro.`:`¡Hola${tr}! Aquí estoy cuando quieras.`,pedir:'Tranquilo, no hay apuro. Si quieres, me puedes señalar lo que quieres.'.replace('Tranquilo',gx('Tranquilo','Tranquila')),mas:'¿Algo más, o eso no más?'}[S.paso];
+  S.help=true;S.bajadas.push('espera');await vSay(t);busy=false;if(S){controls();tools()}},cfg.espera*1000)}
+
 const mcls=d=>(d>=1000?'bill':'coin')+' d'+d;
 function pay(){
  const price=total();
+ if(!cfg.pago&&S.nivel>1)return act(`<p class="hint">Hoy paga tu adulto. Son <b>${fmt(price)}</b>. Cuando esté listo, toca el botón.</p><button class="main" data-done>Listo, pagado</button>`,{done:()=>paid(0)});
  {const have=DEN.reduce((a,d)=>a+d*S.wallet[d],0)+S.cart.reduce((a,b)=>a+b,0);if(have<price)S.wallet[10000]+=Math.ceil((price-have)/10000)}
  if(S.nivel===1){const b=[1000,2000,5000,10000].find(x=>x>=price)||10000*Math.ceil(price/10000);return act(`<p class="hint">Tomás paga con un billete de ${fmt(b)}.</p><button class="main" data-next>Siguiente</button>`,{next:()=>paid(b-price)})}
  const tot=S.cart.reduce((a,b)=>a+b,0);
@@ -458,7 +591,7 @@ function pay(){
   {w:b=>{const d=+b.dataset.w;S.wallet[d]--;S.cart.push(d);pay()},r:b=>{const d=S.cart.splice(+b.dataset.r,1)[0];S.wallet[d]++;pay()},pay:()=>paid(tot-price)});
 }
 async function paid(v){S.vuelto=v;S.paso='chao';S.stepTurns=0;busy=true;controls();act('');
- await vSay((v>0?`Gracias. Aquí está tu vuelto: ${fmt(v)}.`:'Justito, gracias.')+' ¡Que te vaya bien!');busy=false;controls();tools()}
+ await vSay((v>0?`Gracias. Aquí está tu vuelto: ${fmt(v)}.`:cfg.pago||S.nivel===1?'Justito, gracias.':'Gracias.')+' ¡Que te vaya bien!');busy=false;controls();tools()}
 
 function controls(){
  sched();
@@ -468,7 +601,7 @@ function controls(){
  $('#bMic').classList.toggle('on',listening);$('#me').classList.toggle('live',listening);$('#micLbl').textContent=listening?'Listo':'Hablar';
  $('#meName').textContent=L===1?'Tomás':'Tú';
 }
-$('#bMic').onclick=()=>{if(!D||!S)return;if(listening){D.stop().catch(()=>{});return}if(busy)return;heard='';$('#said').textContent='Te escucho… toca otra vez cuando termines.';
+$('#bMic').onclick=()=>{if(!D||!S)return;if(listening){D.stop().catch(()=>{});return}if(busy)return;idleClear();heard='';$('#said').textContent='Te escucho… toca otra vez cuando termines.';
  D.start().catch(e=>{listening=false;controls();const c=e?.code||e;if(c==='not_granted'){D=null;toast('Micrófono no permitido. Puedes tocar las frases o escribir.');controls();tools()}})};
 $('#bRep').onclick=()=>{if(lastV&&!busy)speak(lastV)};
 $('#bKey').onclick=()=>{$('#kbIn').value='';$('#kbOv').classList.add('on');setTimeout(()=>$('#kbIn').focus(),50)};
@@ -490,39 +623,48 @@ async function recStart(){
 const REC={mr:null,url:null,done:null};
 const recStop=()=>new Promise(res=>{$('#rec').hidden=true;if(!REC.mr||REC.mr.state==='inactive')return res();REC.done=res;REC.mr.stop();setTimeout(res,1500)});
 
+/* one surprise per visit at most, from the ones the therapist switched on */
+function pickSurprise(L){
+ if(L<2||L<cfg.sorp.desde)return null;
+ const c=cfg.sorp.lista.filter(x=>x.on&&x.q.trim()).map(x=>({q:x.q.trim(),r:x.r||''}));
+ if(cfg.sorp.agotado&&prods().length>1)c.push({agotado:true});
+ return c.length?c[Math.floor(Math.random()*c.length)]:null}
 async function answer(){
- if(!prods().length)return toast('No hay productos activos. Revisa el panel de adultos.');
- S={nivel:cfg.nivel,paso:'saludo',stepTurns:0,items:[],point:null,cart:[],wallet:{...WAL},pausas:0,bajadas:[],vuelto:0,hist:[],cnt:{},t0:Date.now(),help:false,sug:null,sorpresa:false};
+ if(!prods().length)return toast('No hay productos activos. Revisa la ficha.');
+ S={nivel:cfg.nivel,paso:'saludo',stepTurns:0,items:[],point:null,cart:[],wallet:{...cfg.billetera},pausas:0,bajadas:[],vuelto:0,hist:[],cnt:{},t0:Date.now(),help:false,sug:null,
+  sp:pickSurprise(cfg.nivel),spDone:false,spAsk:false,agot:null,waited:{},enc:encHoy.slice()};
  if(REC.url){URL.revokeObjectURL(REC.url);REC.url=null}REC.mr=null;
- $('#start').classList.remove('on');setCounter(null);$('#said').textContent='';
+ $('#start').classList.remove('on');setCounter();$('#said').textContent='';
  clearInterval(timer);timer=setInterval(()=>{if(!S)return;const s=Math.floor((Date.now()-S.t0)/1000);$('#tm').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
  if(cfg.grabar&&S.nivel>=3)recStart();
+ if(cfg.empieza==='nino'){$('#capWho').textContent=cfg.vendedor;$('#cap').textContent=`(${cfg.vendedor} te mira y sonríe.)`;controls();tools();return}
  busy=true;controls();act('');
- await vSay(`¡Hola! Bienvenido al ${cfg.tienda}. ¿Cómo estás?`);
- busy=false;controls();tools();
+ await vSay(cfg.saludo||`¡Hola${cfg.trato?', '+cfg.trato:''}! ¿Cómo estás?`);
+ busy=false;if(S){controls();tools()}
 }
 $('#bAnswer').onclick=()=>{if($('#start').classList.contains('going'))return;$('#start').classList.add('going');setTimeout(()=>{$('#start').classList.remove('going');answer()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:550)};
 
 async function endCall(done){
- if(!S)return;const s=S;S=null;busy=false;clearInterval(timer);
+ if(!S)return;const s=S;S=null;busy=false;idleClear();clearInterval(timer);
  try{speechSynthesis.cancel();TTS?.stop();curAudio?.pause();if(listening)D?.stop().catch(()=>{})}catch(e){}
  await recStop();
  const dur=Math.round((Date.now()-s.t0)/1000),c=s.cnt;
- log.unshift({fecha:new Date().toLocaleString('es-CL'),nivel:s.nivel,producto:s.items.length?s.items.map(p=>p.nombre).join(', '):'—',completo:done,dur,voz:(c.voz||0)+(c['voz-adulto']||0),bajito:c.bajito||0,tarjeta:c.tarjeta||0,escrito:c.escrito||0,pausas:s.pausas,bajadas:s.bajadas,ia:!!(AI&&cfg.ia)});
- log=log.slice(0,100);save();
+ cfg.log.unshift({fecha:new Date().toLocaleString('es-CL'),nivel:s.nivel,producto:s.items.length?s.items.map(p=>p.nombre).join(', '):'—',completo:done,dur,voz:(c.voz||0)+(c['voz-adulto']||0),bajito:c.bajito||0,tarjeta:c.tarjeta||0,escrito:c.escrito||0,pausas:s.pausas,bajadas:s.bajadas,ia:!!((AI||remote())&&cfg.ia)});
+ cfg.log=cfg.log.slice(0,200);save();
  const mins=dur>=60?`${Math.floor(dur/60)} min ${dur%60} s`:`${dur} s`;
  $('#revP').innerHTML=`<h2>${done?'¡Compra lista!':'Saliste del almacén'}</h2>
   <p>${done?`Compraste ${esc(lista(s.items))} por ${fmt(s.items.reduce((a,p)=>a+p.precio,0))}.${s.vuelto?` Te dieron ${fmt(s.vuelto)} de vuelto.`:''}`:'Bien por intentarlo. Cada visita cuenta.'}</p>
+  ${s.enc.length&&done?`<p>${s.enc.every(id=>s.items.some(p=>p.id===id)||id===s.agot)?'¡Cumpliste tu encargo!':'Hiciste tu compra a tu manera.'}</p>`:''}
   ${s.bajadas.length?'<p class="hint">Usaste una forma más fácil cuando la necesitaste. Eso también es avanzar.</p>':''}
   <div class="stats"><div><b>${mins}</b>en el almacén</div><div><b>${(c.voz||0)+(c['voz-adulto']||0)}</b>en voz alta</div><div><b>${c.bajito||0}</b>bajito</div><div><b>${(c.tarjeta||0)+(c.escrito||0)}</b>tocadas o escritas</div></div>
   ${REC.url?`<h3>Tu grabación</h3><audio controls src="${REC.url}"></audio>`:''}
   <h3>Repaso de la conversación</h3><ul class="tr">${s.hist.map((h,i)=>`<li><div><b>${h.who==='v'?esc(cfg.vendedor):s.nivel===1?'Tomás':'Tú'}:</b> ${esc(h.text)}${h.via?`<em>${VIA[h.via]||''}</em>`:''}</div>${h.who==='v'?`<button class="play" data-say="${i}" aria-label="Escuchar"><svg viewBox="0 0 24 24" width="20" fill="#f4efe6"><path d="M7 5l12 7-12 7z"/></svg></button>`:''}</li>`).join('')}</ul>
-  <button class="main" id="again">Volver al almacén</button><p class="hint" style="text-align:center">Si te sentiste cómodo, conversa con tu adulto sobre probar el nivel siguiente.</p>`;
+  <button class="main" id="again">Volver al almacén</button><p class="hint" style="text-align:center">Si te sentiste ${gx('cómodo','cómoda')}, conversa con tu adulto sobre probar el nivel siguiente.</p>`;
  $('#revP').querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(s.hist[+b.dataset.say].text));
  $('#again').onclick=()=>{$('#revOv').classList.remove('on');home()};
  $('#revOv').classList.add('on');
 }
-function home(){S=null;busy=false;setCounter(null);$('#tm').textContent='00:00';$('#cap').textContent='';$('#capWho').textContent='';$('#said').textContent='';act('');controls();startInfo();$('#start').classList.add('on')}
+function home(){S=null;busy=false;idleClear();newEnc();setCounter();$('#tm').textContent='00:00';$('#cap').textContent='';$('#capWho').textContent='';$('#said').textContent='';act('');controls();startInfo();$('#start').classList.add('on')}
 
 /* adult panel: press and hold a gear for 2 seconds */
 document.querySelectorAll('[data-gear]').forEach(g=>{let ht,opened=false;
@@ -530,35 +672,147 @@ document.querySelectorAll('[data-gear]').forEach(g=>{let ht,opened=false;
  for(const ev of ['pointerup','pointerleave','pointercancel'])g.addEventListener(ev,()=>{clearTimeout(ht);g.classList.remove('hold')});
  g.addEventListener('click',()=>{if(!opened)toast('Para adultos: mantén presionado 2 segundos.')});
  g.addEventListener('contextmenu',e=>e.preventDefault())});
-function adult(){
- const ps=PROD.map(p=>({...p,on:true,precio:PRECIO[p.id],...(cfg.prods[p.id]||{})}));
- const n=x=>x||0;
- $('#adultP').innerHTML=`<h2>Panel para adultos</h2><p class="hint">Ajusta la práctica junto con el terapeuta. La configuración y el registro se guardan solo en este dispositivo.</p>
- <h3>Nivel de exigencia</h3>${NIV.map((v,i)=>`<label class="lv"><input type="radio" name="niv" id="niv${i+1}" value="${i+1}" ${cfg.nivel===i+1?'checked':''}><span><b>${i+1}. ${v.t}</b><small>${v.d}</small></span></label>`).join('')}
- <h3>Práctica</h3>
- <div id="servBox"><h3>Servidor propio</h3><p class="hint">Con servidor propio, la IA y la voz chilena de Don Luis funcionan igual para cualquier persona que tenga el código.</p><label class="fld">Dirección del servidor<input id="cfgServ" value="${esc(cfg.servidor)}" placeholder="https://almacen-practica.usuario.workers.dev" inputmode="url" autocomplete="off"></label><label class="fld">Código de acceso<input id="cfgCod" value="${esc(cfg.codigo)}" autocomplete="off"></label><div class="row"><button class="sec" id="ping">Probar conexión</button></div></div>
- <label class="lv"><input type="checkbox" id="cfgIa" ${cfg.ia?'checked':''}><span><b>Don Luis con IA</b><small>Responde con naturalidad a lo que el niño dice o escribe. Ese texto se envía a Claude para generar la respuesta; no se piden ni envían datos personales. Apagado, usa frases preparadas.${AI?'':' (Sin servidor propio, la IA no está disponible en esta vista.)'}</small></span></label>
- <label class="lv"><input type="checkbox" id="cfgVoz" ${cfg.voz?'checked':''}><span><b>Voz de Don Luis</b><small>Lee en voz alta lo que dice. Los subtítulos siempre se ven.</small></span></label>
- <label class="lv"><input type="checkbox" id="cfgRec" ${cfg.grabar?'checked':''}><span><b>Grabar audio de la práctica</b><small>Desde el nivel 3. El audio queda solo en la pantalla de repaso y se borra al cerrar. En claude.ai el navegador no lo permite; funciona si el juego se publica en una página propia. El texto de lo que dice siempre queda en el repaso.</small></span></label>
- <p class="note">Micrófono para hablar con Don Luis: ${D?'disponible.':'no disponible en esta vista (funciona en Chrome de computador o Android).'}</p>
- <h3>El almacén</h3><label class="fld">Nombre del negocio<input id="cfgTienda" value="${esc(cfg.tienda)}" maxlength="40"></label>
- <label class="fld">Nombre del vendedor<input id="cfgVend" value="${esc(cfg.vendedor)}" maxlength="30"></label>
- <h3>Productos y precios</h3><p class="hint">Precios de ejemplo: ajústalos a los del negocio real.</p>
- ${ps.map(p=>`<div class="pr"><input type="checkbox" id="on-${p.id}" ${p.on?'checked':''} aria-label="Activar ${esc(p.nombre)}"><label for="on-${p.id}">${esc(p.nombre)}</label><input type="number" id="pr-${p.id}" min="10" max="9000" step="10" value="${p.precio}" aria-label="Precio ${esc(p.nombre)}"></div>`).join('')}
- <h3>Registro de prácticas</h3>${log.length?`<ul class="log">${log.slice(0,15).map(l=>`<li>${esc(l.fecha)} · nivel ${l.nivel} · ${esc(l.producto)} · ${l.completo?'completa':'terminó antes'}${l.dur?` · ${l.dur} s`:''} · voz alta ${n(l.voz)}, bajito ${n(l.bajito)}, tocadas ${n(l.tarjeta)}, escritas ${n(l.escrito)}${l.pausas?` · ${l.pausas} pausa(s)`:''}${l.bajadas?.length?` · más fácil en: ${esc(l.bajadas.join(', '))}`:''}</li>`).join('')}</ul>`:'<p class="hint">Aún no hay prácticas registradas.</p>'}
- <div class="row"><button class="sec" id="copyLog">Copiar registro</button><button class="sec" id="clrLog">Borrar registro</button></div>
- <button class="main" id="saveCfg">Guardar y cerrar</button>`;
- $('#adultOv').classList.add('on');if(window.claude?.use)$('#servBox').hidden=true;
- $('#ping').onclick=async()=>{const sv=cfg.servidor,cd=cfg.codigo;cfg.servidor=$('#cfgServ').value.trim();cfg.codigo=$('#cfgCod').value.trim();try{const r=await api('/ping');toast('Conectado. IA: '+(r.ia?'sí':'falta clave')+'. Voz: '+(r.voz?'sí':'falta clave')+'.')}catch(e){toast('No se pudo conectar: '+e.message)}finally{cfg.servidor=sv;cfg.codigo=cd}};
- $('#copyLog').onclick=()=>{const t=log.map(l=>[l.fecha,'nivel '+l.nivel,l.producto,l.completo?'completa':'terminó antes',(l.dur||0)+' s','voz alta '+n(l.voz),'bajito '+n(l.bajito),'tocadas '+n(l.tarjeta),'escritas '+n(l.escrito),'pausas '+n(l.pausas),'más fácil en: '+((l.bajadas||[]).join(', ')||'—')].join('\t')).join('\n');navigator.clipboard.writeText(t||'Sin registros').then(()=>toast('Registro copiado.'),()=>toast('No se pudo copiar.'))};
- let sure=false;$('#clrLog').onclick=e=>{if(!sure){sure=true;e.target.textContent='¿Seguro? Toca otra vez';return}log=[];save();adult();toast('Registro borrado.')};
- $('#saveCfg').onclick=()=>{
-  cfg.nivel=+(document.querySelector('input[name=niv]:checked')?.value||cfg.nivel);
-  cfg.tienda=$('#cfgTienda').value.trim()||DEF.tienda;cfg.vendedor=$('#cfgVend').value.trim()||DEF.vendedor;
-  cfg.voz=$('#cfgVoz').checked;cfg.servidor=$('#cfgServ').value.trim();cfg.codigo=$('#cfgCod').value.trim();cfg.ia=$('#cfgIa').checked;cfg.grabar=$('#cfgRec').checked;
-  for(const p of PROD){cfg.prods[p.id]={on:$('#on-'+p.id).checked,precio:Math.min(9000,Math.max(10,Math.round((+$('#pr-'+p.id).value||PRECIO[p.id])/10)*10))}}
-  save();$('#adultOv').classList.remove('on');startInfo();if($('#adultInfoOv').classList.contains('on'))return adultInfo();if(S)endCall(false).then(()=>{});else home()};
+
+/* ===== the ficha editor: a draft that is saved only with "Guardar" ===== */
+let Dft=null,sureDel=false,sureLog=false;
+const shrink=async(file,max)=>{const b=await createImageBitmap(file);const k=Math.min(1,max/Math.max(b.width,b.height));const c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72)};
+function pickFile(accept,cb){const i=document.createElement('input');i.type='file';i.accept=accept;i.onchange=()=>{if(i.files[0])cb(i.files[0])};i.click()}
+function adult(){Dft=structuredClone(cfg);sureDel=sureLog=false;renderAdult();$('#adultOv').classList.add('on')}
+function commit(){const f=fix(Dft);const i=fichas.findIndex(x=>x.id===f.id);if(i>=0)fichas[i]=f;else fichas.push(f);cfg=f;dev.activa=f.id;Dft=structuredClone(f);return save()}
+function activate(f){cfg=f;dev.activa=f.id;Dft=structuredClone(f);save();newEnc();startInfo()}
+const radios=(name,val,opts)=>`<div class="opts">${opts.map(([v,t])=>`<label><input type="radio" name="${name}" value="${v}" ${String(val)===String(v)?'checked':''}>${t}</label>`).join('')}</div>`;
+const photoRow=(k,t,sub)=>`<div class="ph">${isImg(Dft[k])?`<img src="${Dft[k]}" alt="">`:''}<span><b>${t}</b><br><small class="note">${sub}</small></span><button class="sec" data-act="photo" data-t="${k}">${isImg(Dft[k])?'Cambiar':'Agregar'}</button>${isImg(Dft[k])?`<button class="xbtn" data-act="rmPhoto" data-t="${k}" aria-label="Quitar foto">✕</button>`:''}</div>`;
+function renderAdult(){
+ const P=$('#adultP'),open=new Set([...P.querySelectorAll('details[data-s]')].filter(d=>d.open).map(d=>d.dataset.s)),top=P.scrollTop,f=Dft,n=x=>x||0;
+ const opn=k=>open.has(k)?'open':'';
+ P.innerHTML=`<h2>Ficha del niño o niña</h2><p class="hint">Adapta el almacén a la vida real de cada niño o niña: su negocio, sus productos, sus palabras y sus desafíos. Todo queda guardado solo en este dispositivo.</p>
+ <label class="fld">Ficha activa<select data-sel>${fichas.map(x=>`<option value="${x.id}" ${x.id===f.id?'selected':''}>${esc(x.id===f.id?f.alias:x.alias)}</option>`).join('')}</select></label>
+ <div class="row"><button class="sec sm" data-act="newF">Nueva ficha</button><button class="sec sm" data-act="dupF">Duplicar</button><button class="sec sm" data-act="delF">${sureDel?'¿Seguro? Toca otra vez':'Borrar ficha'}</button></div>
+
+ <details data-s="nino" ${opn('nino')}><summary>1. Niño o niña y nivel</summary>
+  <label class="fld">Nombre de la ficha (iniciales o apodo, solo para reconocerla)<input data-k="alias" value="${esc(f.alias)}" maxlength="40"></label>
+  ${radios('genero',f.genero,[['nino','Niño'],['nina','Niña']])}
+  <label class="fld">Edad<input type="number" data-k="edad" value="${f.edad}" min="3" max="18" inputmode="numeric"></label>
+  <p class="note">El nombre de la ficha nunca se envía a ningún servidor. La IA solo sabe si es niño o niña y su edad, para hablarle bien.</p>
+  <h3>Nivel de exigencia</h3>${NIV.map((v,i)=>`<label class="lv"><input type="radio" name="nivel" value="${i+1}" ${f.nivel===i+1?'checked':''}><span><b>${i+1}. ${v.t}</b><small>${v.d}</small></span></label>`).join('')}
+ </details>
+
+ <details data-s="lugar" ${opn('lugar')}><summary>2. El negocio real</summary>
+  <label class="fld">Nombre del negocio<input data-k="tienda" value="${esc(f.tienda)}" maxlength="40" placeholder="Almacén La Esquina"></label>
+  <label class="fld">Nombre de quien atiende<input data-k="vendedor" value="${esc(f.vendedor)}" maxlength="30" placeholder="Don Luis, Señora Rosa…"></label>
+  ${radios('vgen',f.vgen,[['h','Hombre (voz de hombre)'],['m','Mujer (voz de mujer)']])}
+  <label class="fld">Cómo le dice al niño o niña (opcional)<input data-k="trato" value="${esc(f.trato)}" maxlength="30" placeholder="mijo, vecino, campeón, señorita…"></label>
+  <label class="fld">Lo primero que dice (opcional)<input data-k="saludo" value="${esc(f.saludo)}" maxlength="140" placeholder="¡Hola! ¿Cómo estás?"></label>
+  <h3>Fotos del lugar real</h3><p class="note">Ayudan a que la práctica se parezca a lo que el niño o niña va a vivir. Quedan en este dispositivo y en las fichas que compartas; no se envían a la IA.</p>
+  ${photoRow('fotoTienda','Fachada','Se ve en la pantalla de entrada.')}
+  ${photoRow('fotoInt','Interior o mesón','Reemplaza el dibujo del almacén.')}
+  ${photoRow('fotoVend','Quien atiende','Solo con su permiso.')}
+ </details>
+
+ <details data-s="prods" ${opn('prods')}><summary>3. Productos y precios</summary>
+  <p class="hint">Pongan lo que se vende de verdad en ese negocio, con sus precios. Pueden sacarles foto.</p>
+  ${f.productos.map((p,i)=>`<details class="prd" data-s="p-${p.id}" ${opn('p-'+p.id)}><summary><span class="pi">${icoBox(p)}</span><span>${esc(p.nombre)}${p.on?'':' <em class="note">(no se vende hoy)</em>'}</span><span class="pr0">${fmt(p.precio)}</span></summary>
+   <label class="chk"><input type="checkbox" data-p="${i}" data-f="on" ${p.on?'checked':''}>Se vende en esta práctica</label>
+   <div class="g2"><label class="fld">Nombre<input data-p="${i}" data-f="nombre" value="${esc(p.nombre)}" maxlength="40"></label><label class="fld">Precio<input type="number" data-p="${i}" data-f="precio" value="${p.precio}" min="10" max="99990" step="10" inputmode="numeric"></label></div>
+   <label class="fld">Cómo se pide (para las frases y para confirmar: "Ya, una leche")<input data-p="${i}" data-f="frase" value="${esc(p.frase)}" maxlength="60" placeholder="una leche"></label>
+   <label class="fld">Otras palabras para reconocerlo, separadas por coma<input data-p="${i}" data-f="otros" value="${esc(p.otros)}" maxlength="100" placeholder="pan, marraqueta"></label>
+   <label class="fld">Dibujo<select data-p="${i}" data-f="icono">${Object.entries(BUILT).map(([k,t])=>`<option value="${k}" ${p.icono===k?'selected':''}>${t}</option>`).join('')}<option value="${BUILT[p.icono]?'🛍️':esc(p.icono)}" ${BUILT[p.icono]?'':'selected'}>Emoji</option></select></label>
+   ${BUILT[p.icono]?'':`<label class="fld">Emoji<input data-p="${i}" data-f="icono" value="${esc(p.icono)}" maxlength="12" placeholder="🍌"></label>`}
+   <div class="ph">${isImg(p.foto)?`<img src="${p.foto}" alt="">`:''}<span><b>Foto</b><br><small class="note">Reemplaza el dibujo.</small></span><button class="sec" data-act="pPhoto" data-i="${i}">${isImg(p.foto)?'Cambiar':'Agregar'}</button>${isImg(p.foto)?`<button class="xbtn" data-act="pRmPhoto" data-i="${i}" aria-label="Quitar foto">✕</button>`:''}</div>
+   <button class="sec" data-act="delP" data-i="${i}">Quitar este producto</button>
+  </details>`).join('')}
+  ${f.productos.length<20?'<button class="sec" data-act="addP">Agregar producto</button>':''}
+ </details>
+
+ <details data-s="frases" ${opn('frases')}><summary>4. Frases del niño o niña</summary>
+  <p class="hint">Usen las palabras que el niño o niña de verdad diría. Una frase por línea. <b>{p}</b> se cambia por el producto (por ejemplo "una leche"). Las frases con "eso" aparecen cuando señala un producto.</p>
+  ${[['saludo','Para saludar'],['pedir','Para pedir'],['fin','Para decir que no quiere nada más'],['chao','Para despedirse']].map(([k,t])=>`<label class="fld">${t}<textarea data-fr="${k}" rows="3">${esc(f.frases[k].join('\n'))}</textarea></label>`).join('')}
+ </details>
+
+ <details data-s="visita" ${opn('visita')}><summary>5. Cómo es la visita</summary>
+  <h3>Quién saluda primero</h3>${radios('empieza',f.empieza,[['vendedor',esc(f.vendedor)],['nino','El niño o niña (practicar iniciar)']])}
+  <h3>Encargo</h3><p class="note">Lo que tiene que comprar, como cuando la familia le pide algo.</p>
+  ${radios('encmodo',f.encargo.modo,[['libre','Elige libremente'],['fijo','Encargo fijo'],['azar','Encargo al azar (1 o 2 cosas)']])}
+  ${f.encargo.modo==='fijo'?`<div class="opts">${f.productos.filter(p=>p.on).map(p=>`<label><input type="checkbox" data-enc="${p.id}" ${f.encargo.ids.includes(p.id)?'checked':''}>${esc(p.nombre)}</label>`).join('')}</div>`:''}
+  <h3>Si se queda en silencio</h3><p class="note">${esc(f.vendedor)} espera y después ofrece ayuda una vez, con calma, y muestra las frases. Queda anotado en el registro.</p>
+  ${radios('espera',f.espera,[[0,'No ofrecer ayuda'],[10,'A los 10 s'],[20,'A los 20 s'],[40,'A los 40 s']])}
+  <h3>Pago</h3><label class="chk"><input type="checkbox" data-b="pago" ${f.pago?'checked':''}>Practicar el pago con monedas y billetes</label>
+  ${f.pago?`<p class="note">La plata que lleva (pongan lo que de verdad lleva a la compra):</p><div class="wal2">${DEN.map(d=>`<label>${fmt(d)}<input type="number" data-w="${d}" value="${f.billetera[d]}" min="0" max="20" inputmode="numeric"></label>`).join('')}</div>`:''}
+ </details>
+
+ <details data-s="sorp" ${opn('sorp')}><summary>6. Imprevistos</summary>
+  <p class="hint">Situaciones inesperadas de la vida real. Como máximo una por visita, elegida al azar entre las marcadas.</p>
+  <label class="fld">Desde el nivel<select data-desde>${[2,3,4,5,6].map(v=>`<option value="${v}" ${f.sorp.desde===v?'selected':''}>${v}. ${NIV[v-1].t}</option>`).join('')}</select></label>
+  <label class="chk"><input type="checkbox" data-b="agotado" ${f.sorp.agotado?'checked':''}>A veces se acabó lo que pide (tiene que pedir otra cosa)</label>
+  <p class="note">Preguntas antes de cobrar. En la segunda línea van las respuestas que se le ofrecen, separadas por /.</p>
+  ${f.sorp.lista.map((s,i)=>`<div class="sp"><input type="checkbox" data-si="${i}" data-sf="on" ${s.on?'checked':''} aria-label="Activar"><div><input data-si="${i}" data-sf="q" value="${esc(s.q)}" maxlength="80" placeholder="¿Quieres bolsita?"><input data-si="${i}" data-sf="r" value="${esc(s.r)}" maxlength="80" placeholder="Sí, por favor / No, gracias"></div><button class="xbtn" data-act="delS" data-i="${i}" aria-label="Quitar">✕</button></div>`).join('')}
+  ${f.sorp.lista.length<12?'<button class="sec" data-act="addS">Agregar pregunta</button>':''}
+ </details>
+
+ <details data-s="ia" ${opn('ia')}><summary>7. IA, voz y grabación</summary>
+  <div id="servBox"><p class="hint">Con servidor propio, la IA y la voz chilena funcionan igual para cualquier persona que tenga el código. Esto vale para todas las fichas de este dispositivo.</p><label class="fld">Dirección del servidor<input id="cfgServ" value="${esc(dev.servidor)}" placeholder="https://almacen-practica.usuario.workers.dev" inputmode="url" autocomplete="off"></label><label class="fld">Código de acceso<input id="cfgCod" value="${esc(dev.codigo)}" autocomplete="off"></label><div class="row"><button class="sec sm" data-act="ping">Probar conexión</button></div></div>
+  <label class="lv"><input type="checkbox" data-b="ia" ${f.ia?'checked':''}><span><b>Conversación con IA</b><small>Responde con naturalidad a lo que el niño o niña dice o escribe. Ese texto se envía a Claude para generar la respuesta; no se envían nombres ni fotos. Apagado, usa frases preparadas.</small></span></label>
+  <label class="lv"><input type="checkbox" data-b="voz" ${f.voz?'checked':''}><span><b>Voz</b><small>Lee en voz alta lo que dice. Los subtítulos siempre se ven.</small></span></label>
+  <label class="lv"><input type="checkbox" data-b="grabar" ${f.grabar?'checked':''}><span><b>Grabar audio de la práctica</b><small>Desde el nivel 3. El audio queda solo en la pantalla de repaso y se borra al cerrar.</small></span></label>
+  <p class="note">Micrófono: ${D?'disponible.':'no disponible en esta vista (funciona en Chrome de computador o Android).'}</p>
+ </details>
+
+ <details data-s="reg" ${opn('reg')}><summary>8. Registro de prácticas (${f.log.length})</summary>
+  ${f.log.length?`<ul class="log">${f.log.slice(0,20).map(l=>`<li>${esc(l.fecha)} · nivel ${l.nivel} · ${esc(l.producto)} · ${l.completo?'completa':'terminó antes'}${l.dur?` · ${l.dur} s`:''} · voz alta ${n(l.voz)}, bajito ${n(l.bajito)}, tocadas ${n(l.tarjeta)}, escritas ${n(l.escrito)}${l.pausas?` · ${l.pausas} pausa(s)`:''}${l.bajadas?.length?` · ayuda en: ${esc(l.bajadas.join(', '))}`:''}</li>`).join('')}</ul>`:'<p class="hint">Aún no hay prácticas registradas.</p>'}
+  <div class="row"><button class="sec sm" data-act="copyLog">Copiar registro</button><button class="sec sm" data-act="clrLog">${sureLog?'¿Seguro? Toca otra vez':'Borrar registro'}</button></div>
+ </details>
+
+ <details data-s="comp" ${opn('comp')}><summary>9. Compartir la ficha</summary>
+  <p class="hint">Envía la ficha a la familia (por WhatsApp o correo) para que practique en casa con la misma configuración. Ellos la abren con <b>Importar ficha</b>. El código de acceso de la IA no se incluye.</p>
+  <label class="chk"><input type="checkbox" id="expLog">Incluir el registro de prácticas</label>
+  <div class="row"><button class="sec sm" data-act="exp">Compartir o descargar ficha</button><button class="sec sm" data-act="imp">Importar ficha</button></div>
+ </details>
+ <button class="main" data-act="save">Guardar y cerrar</button><button class="sec" data-act="cancel">Cerrar sin guardar</button>`;
+ if(window.claude?.use)$('#servBox').hidden=true;
+ P.scrollTop=top;
 }
+const setDraft=e=>{const t=e.target,f=Dft;if(!f)return false;
+ if(t.dataset.k){f[t.dataset.k]=t.dataset.k==='edad'?int(t.value,3,18,f.edad):t.value;return false}
+ if(t.dataset.p!==undefined){const p=f.productos[+t.dataset.p],k=t.dataset.f;p[k]=k==='on'?t.checked:k==='precio'?int(t.value,10,99990,p.precio):t.value;return k==='on'||(k==='icono'&&t.tagName==='SELECT')}
+ if(t.dataset.fr){f.frases[t.dataset.fr]=t.value.split('\n').map(x=>x.trim()).filter(Boolean);return false}
+ if(t.dataset.w){f.billetera[t.dataset.w]=int(t.value,0,20,0);return false}
+ if(t.dataset.enc){const ids=f.encargo.ids.filter(x=>x!==t.dataset.enc);if(t.checked){if(ids.length>=MAXI){t.checked=false;toast(`Máximo ${MAXI} productos en el encargo.`);return false}ids.push(t.dataset.enc)}f.encargo.ids=ids;return false}
+ if(t.dataset.si){const s=f.sorp.lista[+t.dataset.si];s[t.dataset.sf]=t.dataset.sf==='on'?t.checked:t.value;return false}
+ if(t.dataset.b){if(t.dataset.b==='agotado')f.sorp.agotado=t.checked;else f[t.dataset.b]=t.checked;return t.dataset.b==='pago'}
+ if(t.hasAttribute('data-desde')){f.sorp.desde=+t.value;return false}
+ if(t.type==='radio'){const v=t.value;if(t.name==='nivel')f.nivel=+v;else if(t.name==='espera')f.espera=+v;else if(t.name==='encmodo'){f.encargo.modo=v;return true}else f[t.name]=v;return t.name==='vgen'||t.name==='genero'}
+ return false};
+$('#adultP').addEventListener('input',e=>{if(e.target.type!=='radio'&&e.target.type!=='checkbox'&&e.target.tagName!=='SELECT')setDraft(e)});
+$('#adultP').addEventListener('change',e=>{
+ if(e.target.hasAttribute('data-sel')){const id=e.target.value;if(!commit())return;const nf=fichas.find(x=>x.id===id);if(nf){activate(nf);renderAdult();toast(`Ficha activa: ${nf.alias}`)}return}
+ if(setDraft(e))renderAdult()});
+$('#adultP').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,f=Dft;
+ if(a!=='delF')sureDel=false;if(a!=='clrLog')sureLog=false;
+ if(a==='photo')return pickFile('image/*',async file=>{try{f[b.dataset.t]=await shrink(file,b.dataset.t==='fotoVend'?360:720);renderAdult()}catch(err){toast('No se pudo leer la foto.')}});
+ if(a==='rmPhoto'){f[b.dataset.t]='';return renderAdult()}
+ if(a==='pPhoto')return pickFile('image/*',async file=>{try{f.productos[+b.dataset.i].foto=await shrink(file,240);renderAdult()}catch(err){toast('No se pudo leer la foto.')}});
+ if(a==='pRmPhoto'){f.productos[+b.dataset.i].foto='';return renderAdult()}
+ if(a==='addP'){const id=uid();f.productos.push({id,nombre:'Nuevo producto',frase:'',precio:1000,icono:'🛍️',otros:'',foto:'',on:true});renderAdult();const d=$(`#adultP details[data-s="p-${id}"]`);if(d){d.open=true;d.scrollIntoView({block:'center'});d.querySelector('[data-f="nombre"]')?.select()}return}
+ if(a==='delP'){if(f.productos.length<=1)return toast('Debe quedar al menos un producto.');const[p]=f.productos.splice(+b.dataset.i,1);f.encargo.ids=f.encargo.ids.filter(x=>x!==p.id);return renderAdult()}
+ if(a==='addS'){f.sorp.lista.push({q:'',r:'',on:true});return renderAdult()}
+ if(a==='delS'){f.sorp.lista.splice(+b.dataset.i,1);return renderAdult()}
+ if(a==='newF'){if(!commit())return;const nf=FDEF();nf.alias='Ficha '+(fichas.length+1);fichas.push(nf);activate(nf);open1();return toast('Ficha nueva creada.')}
+ if(a==='dupF'){if(!commit())return;const nf=fix(structuredClone(cfg));nf.id=uid();nf.alias=(cfg.alias+' (copia)').slice(0,40);nf.log=[];fichas.push(nf);activate(nf);renderAdult();return toast('Ficha duplicada.')}
+ if(a==='delF'){if(!sureDel){sureDel=true;return renderAdult()}sureDel=false;fichas=fichas.filter(x=>x.id!==f.id);if(!fichas.length)fichas=[FDEF()];activate(fichas[0]);renderAdult();return toast('Ficha borrada.')}
+ if(a==='ping'){const sv=dev.servidor,cd=dev.codigo;dev.servidor=$('#cfgServ').value.trim();dev.codigo=$('#cfgCod').value.trim();try{const r=await api('/ping');toast('Conectado. IA: '+(r.ia?'sí':'falta clave')+'. Voz: '+(r.voz?'sí':'falta clave')+'.')}catch(err){toast('No se pudo conectar: '+err.message)}finally{dev.servidor=sv;dev.codigo=cd}return}
+ if(a==='copyLog'){const n=x=>x||0;const t=f.log.map(l=>[l.fecha,'nivel '+l.nivel,l.producto,l.completo?'completa':'terminó antes',(l.dur||0)+' s','voz alta '+n(l.voz),'bajito '+n(l.bajito),'tocadas '+n(l.tarjeta),'escritas '+n(l.escrito),'pausas '+n(l.pausas),'ayuda en: '+((l.bajadas||[]).join(', ')||'—')].join('\t')).join('\n');return navigator.clipboard.writeText(t||'Sin registros').then(()=>toast('Registro copiado.'),()=>toast('No se pudo copiar.'))}
+ if(a==='clrLog'){if(!sureLog){sureLog=true;return renderAdult()}sureLog=false;f.log=[];commit();renderAdult();return toast('Registro borrado.')}
+ if(a==='exp'){const withLog=$('#expLog').checked;if(!commit())return;const data={tipo:'almacen-ficha',version:1,ficha:{...cfg,log:withLog?cfg.log:[]}};
+  const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),name=`ficha-${norm(cfg.alias).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'almacen'}.json`;
+  try{const file=new File([blob],name,{type:'application/json'});if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'Ficha del Almacén de práctica'});return}}catch(err){if(err?.name==='AbortError')return}
+  const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return toast('Ficha descargada: '+name)}
+ if(a==='imp')return pickFile('.json,application/json',async file=>{try{if(file.size>8e6)throw 0;const d=JSON.parse(await file.text());if(d?.tipo!=='almacen-ficha'||!d.ficha)throw 0;if(!commit())return;const nf=fix(d.ficha);nf.id=uid();if(fichas.some(x=>x.alias===nf.alias))nf.alias=(nf.alias+' (importada)').slice(0,40);fichas.push(nf);if(!save()){fichas.pop();return}activate(nf);renderAdult();toast(`Ficha importada: ${nf.alias}`)}catch(err){toast('Ese archivo no es una ficha del almacén.')}});
+ if(a==='save'){dev.servidor=$('#cfgServ').value.trim();dev.codigo=$('#cfgCod').value.trim();if(!commit())return;close1();return}
+ if(a==='cancel'){Dft=null;$('#adultOv').classList.remove('on');return}
+});
+function open1(){renderAdult();const d=$('#adultP details[data-s="nino"]');if(d){d.open=true;d.querySelector('[data-k="alias"]')?.select()}}
+function close1(){Dft=null;$('#adultOv').classList.remove('on');newEnc();startInfo();if($('#adultInfoOv').classList.contains('on'))return adultInfo();if(S)endCall(false);else home()}
+
 /* step indicator during the visit: always shows where the child is */
 const SCH=['Saludar','Pedir','¿Algo más?','Pagar','Despedirse'],SCHI={saludo:0,pedir:1,mas:2,pagar:3,chao:4,fin:5};
 function sched(){const i=S?SCHI[S.paso]??0:-1;$('#sched').innerHTML=S?SCH.map((t,k)=>`<span class="${k<i?'ok':k===i?'now':''}">${t}</span>`).join(''):''}
@@ -571,47 +825,65 @@ const ic={
  mas:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#2f8a83"/><text x="20" y="28" text-anchor="middle" fill="#fff" font-size="22" font-weight="800" font-family="sans-serif">?</text></svg>',
  pay:'<svg viewBox="0 0 40 40"><rect x="2" y="10" width="26" height="15" rx="2" fill="#8fd0c4"/><circle cx="29" cy="27" r="9" fill="#e5c35a"/></svg>',
  chao:'<svg viewBox="0 0 40 40"><path d="M10 34V16a3 3 0 0 1 6 0v8V8a3 3 0 0 1 6 0v14V10a3 3 0 0 1 6 0v18c0 6-4 9-9 9s-9-3-9-3z" fill="#ffd36b"/></svg>'};
-const HOW=['Hoy solo miras: Tomás hace la compra y tú tocas "Siguiente" cuando quieras.','Tocas la frase que quieres decir. También puedes escribirla.','Eliges una frase y la dices bajito. Mover los labios también vale.','Dices la frase en voz alta a tu adulto, o hablas con el micrófono.','Hablas con el micrófono. Si no sabes qué decir, puedes ver las frases de ayuda.','Hablas con el micrófono. Don Luis puede hacerte una pregunta sorpresa, como "¿Quieres bolsita?". Puedes decir sí o no.'];
-const KSTEPS=()=>[['door','Entras al almacén.'],['hola',`${cfg.vendedor} te saluda: "¡Hola!". Tú también lo saludas.`],['pick',`${cfg.vendedor} pregunta qué vas a llevar. Tú eliges y lo pides. Puedes tocar el producto para señalarlo.`],['mas','Te pregunta "¿Algo más?". Puedes pedir otra cosa o decir "No, eso no más".'],['pay','Te dice cuánto cuesta. Pagas con monedas y billetes, y recibes el vuelto.'],['chao','Dices "Gracias, chao" y sales del almacén.']];
+const HOW=['Hoy solo miras: Tomás hace la compra y tú tocas "Siguiente" cuando quieras.','Tocas la frase que quieres decir. También puedes escribirla.','Eliges una frase y la dices bajito. Mover los labios también vale.','Dices la frase en voz alta a tu adulto, o hablas con el micrófono.','Hablas con el micrófono. Si no sabes qué decir, puedes ver las frases de ayuda.','Hablas con el micrófono. Si no sabes qué decir, puedes ver las frases de ayuda.'];
+const KSTEPS=()=>{const v=cfg.vendedor,lo=cfg.vgen==='m'?'la':'lo',F=cfg.frases;return[
+ ['door','Entras al almacén.'],
+ ['hola',cfg.empieza==='nino'?`Tú saludas primero, por ejemplo: "${F.saludo[0]}". ${v} te saluda también.`:`${v} te saluda: "¡Hola!". Tú también ${lo} saludas.`],
+ ['pick',`${v} te pregunta qué vas a llevar. ${encHoy.length?`Tú pides tu encargo: ${encTxt(encHoy)}.`:'Tú eliges y lo pides.'} Puedes tocar el producto para señalarlo.`],
+ ['mas',`Te pregunta "¿Algo más?". Puedes pedir otra cosa o decir "${F.fin[0]}".`],
+ ['pay',cfg.pago?'Te dice cuánto cuesta. Pagas con monedas y billetes, y recibes el vuelto.':'Te dice cuánto cuesta. Hoy paga tu adulto.'],
+ ['chao',`Dices "${F.chao[0]}" y sales del almacén.`]]};
+function surpriseTxt(){if(cfg.nivel<2||cfg.nivel<cfg.sorp.desde)return'';const qs=cfg.sorp.lista.filter(s=>s.on&&s.q.trim()).map(s=>s.q.trim());const parts=[];
+ if(qs.length)parts.push(`puede hacerte una pregunta, como "${qs[0]}"`);if(cfg.sorp.agotado)parts.push('puede que algo se haya acabado');
+ return parts.length?`Como en la vida real, a veces pasan cosas inesperadas: ${cfg.vendedor} ${parts.join(', o ')}. Si pasa, puedes responder con calma o pedir otra cosa.`:''}
 function kidInfo(){
- const st=KSTEPS();
+ const st=KSTEPS(),sp=surpriseTxt();
  $('#kidP').innerHTML=`<h2>Así será tu visita</h2><p>Vas a ir al ${esc(cfg.tienda)}. Esto es lo que va a pasar, en orden:</p>
  <ol class="sch">${st.map(([k,t],i)=>`<li><b class="n">${i+1}</b>${ic[k]}<span>${esc(t)}</span></li>`).join('')}</ol>
  <div class="box"><b>Cómo vas a responder hoy</b><br>${esc(HOW[cfg.nivel-1])}</div>
+ ${sp?`<div class="box"><b>Puede haber una sorpresa</b><br>${esc(sp)}</div>`:''}
  <b>Siempre puedes:</b>
  <ul class="can"><li>Tocar <b>Pausa</b> si necesitas descansar.</li><li>Tocar <b>Repetir</b> para escuchar otra vez.</li><li>Tocar <b>Salir</b> cuando quieras terminar.</li><li>Ir a tu ritmo: nadie te apura y no hay respuestas malas.</li></ul>
- <button class="main" id="kidGo">Estoy listo, ir al almacén</button><button class="sec" id="kidHear">Escuchar las instrucciones</button><button class="sec" id="kidBack">Volver</button>`;
+ <button class="main" id="kidGo">Estoy ${gx('listo','lista')}, ir al almacén</button><button class="sec" id="kidHear">Escuchar las instrucciones</button><button class="sec" id="kidBack">Volver</button>`;
  $('#kidOv').classList.add('on');
- $('#kidGo').onclick=()=>{try{speechSynthesis.cancel();TTS?.stop();curAudio?.pause()}catch(e){}$('#kidOv').classList.remove('on');home()};
- $('#kidHear').onclick=()=>speak(`Así será tu visita. ${st.map(([,t],i)=>`${i+1}. ${t}`).join(' ')} Cómo vas a responder hoy: ${HOW[cfg.nivel-1]} Siempre puedes tocar Pausa, Repetir o Salir. Nadie te apura.`);
+ $('#kidGo').onclick=()=>{try{speechSynthesis.cancel();TTS?.stop();curAudio?.pause()}catch(e){}$('#kidOv').classList.remove('on');$('#start').classList.add('on');controls();startInfo()};
+ $('#kidHear').onclick=()=>speak(`Así será tu visita. ${st.map(([,t],i)=>`${i+1}. ${t}`).join(' ')} Cómo vas a responder hoy: ${HOW[cfg.nivel-1]} ${sp} Siempre puedes tocar Pausa, Repetir o Salir. Nadie te apura.`);
  $('#kidBack').onclick=()=>{try{speechSynthesis.cancel();TTS?.stop();curAudio?.pause()}catch(e){}$('#kidOv').classList.remove('on');$('#role').classList.add('on')};
 }
 function adultInfo(){
  const inClaude=!!window.claude?.use;
  const pruebas=inClaude?'https://claude.ai/artifact/4bex25mnfozeCQqZ9Uyf6u':'pruebas.html';
  $('#adultInfoP').innerHTML=`<h2>Guía para adultos</h2>
- <p>El Almacén de práctica permite ensayar una compra en un almacén de barrio antes de hacerla en la vida real, de forma gradual, sin errores ni apuro.</p>
+ <p>El Almacén de práctica permite ensayar una compra antes de hacerla en la vida real, de forma gradual, sin errores ni apuro. Cada niño o niña tiene su <b>ficha</b>, que el terapeuta adapta a su caso.</p>
+ <div class="box">Ficha activa: <b>${esc(cfg.alias)}</b> · ${esc(cfg.tienda)} · ${esc(cfg.vendedor)} · nivel ${cfg.nivel}</div>
  <h3>Cómo es una visita</h3>
- <p>El niño o niña entra al almacén y conversa con ${esc(cfg.vendedor)} en 5 pasos: saludar, pedir (uno o más productos), responder "¿algo más?", pagar con monedas y billetes, y despedirse. Al salir hay un repaso de la conversación.</p>
+ <p>El niño o niña entra al negocio y conversa con ${esc(cfg.vendedor)} en 5 pasos: saludar, pedir (uno o más productos), responder "¿algo más?", pagar y despedirse. Al salir hay un repaso de la conversación.</p>
+ <h3>Qué se adapta en la ficha</h3>
+ <ul>
+ <li><b>El negocio real:</b> nombre, quien atiende (hombre o mujer, con su voz), cómo le dice al niño, fotos de la fachada, del interior y de quien atiende.</li>
+ <li><b>Productos y precios</b> que de verdad se venden ahí, con foto si quieren.</li>
+ <li><b>Las frases</b> que el niño o niña usaría, con sus propias palabras.</li>
+ <li><b>La visita:</b> quién saluda primero (para practicar iniciar), un encargo, cuánto espera ${esc(cfg.vendedor)} antes de ofrecer ayuda, y la plata que lleva.</li>
+ <li><b>Imprevistos:</b> preguntas como "¿Quieres bolsita?" o que algo se haya acabado, desde el nivel que elijan.</li>
+ <li><b>Compartir:</b> el terapeuta envía la ficha a la familia para practicar en casa con la misma configuración.</li></ul>
  <h3>Niveles de exigencia</h3>
  <ol>${NIV.map(n=>`<li><b>${n.t}:</b> ${esc(n.d)}</li>`).join('')}</ol>
- <p>En los niveles 4 a 6 siempre hay una salida más fácil ("Mejor lo digo bajito"), que queda anotada en el registro. Elijan el nivel con el terapeuta y súbanlo solo cuando el niño o niña se sienta cómodo.</p>
+ <p>En los niveles 3 a 6 siempre hay una salida más fácil ("Mejor lo digo bajito"), que queda anotada en el registro. Súbanlo solo cuando el niño o niña se sienta cómodo.</p>
  <h3>Cómo activar el modo con IA</h3>
  <p>Con IA, ${esc(cfg.vendedor)} entiende lo que el niño dice o escribe y responde con naturalidad. Sin IA, usa frases preparadas y la práctica funciona igual.</p>
  ${inClaude?`<div class="box">En claude.ai la IA se activa sola al abrir el enlace con tu cuenta, idealmente en Chrome. La primera vez el navegador pide permiso para la IA y el micrófono.</div>`:`<div class="box"><ol>
- <li>Toca <b>Abrir configuración</b> (abajo).</li>
- <li>En <b>Servidor propio</b>, la dirección ya viene escrita. Escribe el <b>código de acceso</b> que te entregó quien administra el juego.</li>
+ <li>Toca <b>Abrir la ficha</b> (abajo) y abre <b>7. IA, voz y grabación</b>.</li>
+ <li>La dirección del servidor ya viene escrita. Escribe el <b>código de acceso</b> que te entregó quien administra el juego.</li>
  <li>Toca <b>Probar conexión</b>. Debe decir <b>"Conectado. IA: sí"</b>.</li>
- <li>Revisa que <b>Don Luis con IA</b> esté marcado y toca <b>Guardar y cerrar</b>.</li>
- <li>En la pantalla del almacén debe decir <b>"Don Luis conversa con IA (servidor propio)"</b>.</li></ol></div>`}
+ <li>Revisa que <b>Conversación con IA</b> esté marcado y toca <b>Guardar y cerrar</b>.</li></ol></div>`}
  <h3>Micrófono y grabación</h3>
- <p>Para hablar por micrófono, usen Chrome en Android o computador; el navegador pide permiso la primera vez. Sin micrófono, el niño puede tocar las frases o decirlas a su adulto. La grabación de audio se activa en la configuración y se borra al cerrar el repaso.</p>
+ <p>Para hablar por micrófono, usen Chrome en Android o computador; el navegador pide permiso la primera vez. Sin micrófono, el niño puede tocar las frases o decirlas a su adulto. La grabación de audio se activa en la ficha y se borra al cerrar el repaso.</p>
  <h3>Antes de usarlo con el niño o niña</h3>
- <p>Revisen las respuestas de ${esc(cfg.vendedor)} con la <a href="${pruebas}" target="_blank" rel="noopener">lista de pruebas</a>, ajusten precios y nombre del negocio al almacén real, y elijan el nivel.</p>
+ <p>Revisen las respuestas de ${esc(cfg.vendedor)} con la <a href="${pruebas}" target="_blank" rel="noopener">lista de pruebas</a> y prueben una visita completa ustedes primero.</p>
  <h3>Privacidad</h3>
- <p>Con IA, lo que el niño dice o escribe se envía para generar la respuesta de ${esc(cfg.vendedor)}; no se guarda en el servidor. La configuración y el registro de prácticas quedan solo en este dispositivo.</p>
- <p class="note">Durante el juego, la configuración también se abre manteniendo presionado el engranaje 2 segundos, para que el niño o niña no la abra por accidente.</p>
- <button class="main" id="aiCfg">Abrir configuración</button><button class="sec" id="aiKid">Ir a la pantalla del niño o niña</button><button class="sec" id="aiBack">Volver</button>`;
+ <p>Con IA, lo que el niño dice o escribe se envía para generar la respuesta; no se guarda en el servidor. La IA no recibe nombres ni fotos. Las fichas, fotos y registros quedan solo en este dispositivo, salvo que compartan una ficha.</p>
+ <p class="note">Durante el juego, la ficha también se abre manteniendo presionado el engranaje 2 segundos, para que el niño o niña no la abra por accidente.</p>
+ <button class="main" id="aiCfg">Abrir la ficha</button><button class="sec" id="aiKid">Ir a la pantalla del niño o niña</button><button class="sec" id="aiBack">Volver</button>`;
  $('#adultInfoOv').classList.add('on');
  $('#aiCfg').onclick=()=>adult();
  $('#aiKid').onclick=()=>{$('#adultInfoOv').classList.remove('on');kidInfo()};
@@ -621,7 +893,7 @@ $('#goKid').onclick=()=>{$('#role').classList.remove('on');kidInfo()};
 $('#goAdult').onclick=()=>{$('#role').classList.remove('on');adultInfo()};
 $('#toRole').onclick=()=>{$('#start').classList.remove('on');$('#role').classList.add('on')};
 
-startInfo();controls();
+save();newEnc();startInfo();controls();
 }
 </script>
 </body>

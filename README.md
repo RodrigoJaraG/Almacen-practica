@@ -1,9 +1,9 @@
 # Almacén de práctica
 
-Videollamada de práctica con Don Luis, el almacenero del barrio, para ensayar una compra con calma antes de hacerla en la vida real.
+Práctica para ensayar una compra en el negocio del barrio, con calma, antes de hacerla en la vida real. Pensado para niños y niñas con mutismo selectivo: el terapeuta adapta una **ficha** para cada caso (el negocio real, sus productos, sus frases, sus desafíos) y la comparte con la familia.
 
-- **Jugar:** https://rodrigojarag.github.io/almacen-practica/
-- **Pruebas de Don Luis:** https://rodrigojarag.github.io/almacen-practica/pruebas.html
+- **Jugar:** https://rodrigojarag.github.io/Almacen-practica/
+- **Pruebas de Don Luis:** https://rodrigojarag.github.io/Almacen-practica/pruebas.html
 - **Instalación (IA y voz propias):** ver [GUIA.md](GUIA.md)
 
 ## Archivos

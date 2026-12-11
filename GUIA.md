@@ -39,7 +39,7 @@ Las claves secretas **solo** se guardan en Cloudflare. Nunca las pegues en el ju
 4. Cuando termine, abre el recurso y ve a **Claves y punto de conexión**.
 5. Copia la **Clave 1** y anota la **Ubicación/Región**, por ejemplo `eastus`.
 
-> **Voces chilenas:** el juego usa `es-CL-LorenzoNeural` (hombre). También existe `es-CL-CatalinaNeural` (mujer). Puedes escucharlas en **Speech Studio, galería de voces**, filtrando por "Español (Chile)". Para cambiar la voz, usa la variable `VOICE` en el paso 3.
+> **Voces chilenas:** el juego usa `es-CL-LorenzoNeural` (hombre). También existe `es-CL-CatalinaNeural` (mujer). Puedes escucharlas en **Speech Studio, galería de voces**, filtrando por "Español (Chile)". El juego usa la voz de hombre o de mujer según lo que se elija en la ficha (quien atiende). Para cambiarlas, usa las variables opcionales `VOICE` (hombre) y `VOICE_F` (mujer) en el paso 3.
 
 ## Paso 3. El intermediario (Cloudflare Worker)
 
@@ -79,10 +79,10 @@ Las claves secretas **solo** se guardan en Cloudflare. Nunca las pegues en el ju
 ## Paso 5. Primera prueba
 
 1. Abre la dirección del juego en **Chrome**.
-2. Abre el **panel para adultos**: mantén presionado el engranaje 2 segundos.
-3. En **Servidor propio**, escribe el **código de acceso** (el `ACCESS_CODE` del paso 3) y toca **Probar conexión**. Debe decir: *Conectado. IA: sí. Voz: sí.*
-4. Toca **Guardar y cerrar**, contesta la llamada y conversa con Don Luis.
-5. Para la grabación de audio, activa en el panel **Grabar audio de la llamada** (funciona desde el nivel 3).
+2. Entra como **Adulto o terapeuta** → **Abrir la ficha** (o mantén presionado el engranaje 2 segundos).
+3. En **7. IA, voz y grabación**, escribe el **código de acceso** (el `ACCESS_CODE` del paso 3) y toca **Probar conexión**. Debe decir: *Conectado. IA: sí. Voz: sí.*
+4. Toca **Guardar y cerrar**, entra al almacén y conversa con Don Luis.
+5. Para la grabación de audio, activa en la ficha **Grabar audio de la práctica** (funciona desde el nivel 3).
 
 **Para instalarlo en el celular como app:** abre el juego en Chrome, toca el menú ⋮ y elige **Agregar a pantalla de inicio**.
 
@@ -91,7 +91,23 @@ Las claves secretas **solo** se guardan en Cloudflare. Nunca las pegues en el ju
 Envía a la familia o al terapeuta **la dirección del juego y el código de acceso**. Cada persona escribe el código una vez en su panel para adultos y queda guardado en su celular.
 
 - **Si el código se filtra**, cámbialo en Cloudflare (`ACCESS_CODE`) y avisa a quienes deban seguir usándolo.
-- **Cada celular guarda su propio registro de prácticas.** Para revisarlo en terapia, usa **Copiar registro** en el panel.
+- **Cada celular guarda su propio registro de prácticas.** Para revisarlo en terapia, usa **Copiar registro** en la ficha, o pide a la familia que comparta la ficha con el registro incluido.
+
+## Paso 7. Adaptar el juego a cada niño o niña (fichas)
+
+Cada niño o niña tiene una **ficha**. En un mismo celular puede haber varias (por ejemplo, una por paciente). La ficha se abre como **Adulto o terapeuta** → **Abrir la ficha**, y tiene estas secciones:
+
+1. **Niño o niña y nivel:** nombre de la ficha (iniciales o apodo), niño o niña, edad y nivel.
+2. **El negocio real:** nombre del negocio, quien atiende (hombre o mujer, con su voz), cómo le dice al niño ("mijo", "vecino"…), su primera frase y fotos de la fachada, del interior y de quien atiende (solo con permiso).
+3. **Productos y precios:** los que de verdad vende ese negocio, con su forma de pedirlos, otras palabras para reconocerlos, dibujo, emoji o foto.
+4. **Frases del niño o niña:** con sus propias palabras. `{p}` se cambia por el producto.
+5. **Cómo es la visita:** quién saluda primero (para practicar iniciar), encargo fijo o al azar, cuánto espera el vendedor antes de ofrecer ayuda, si se practica el pago y cuánta plata lleva.
+6. **Imprevistos:** desde qué nivel, preguntas como "¿Quieres bolsita?" con sus respuestas, y que a veces se haya acabado lo que pide.
+7. **IA, voz y grabación.**
+8. **Registro de prácticas.**
+9. **Compartir la ficha:** genera un archivo que se envía por WhatsApp o correo. La familia lo abre con **Importar ficha** y practica en casa con la misma configuración. El código de acceso no va en el archivo.
+
+La IA nunca recibe el nombre de la ficha ni las fotos; solo sabe si es niño o niña, su edad, el negocio y los productos.
 
 ---
 

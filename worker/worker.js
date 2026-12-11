@@ -8,11 +8,13 @@
 // Variables (tipo "Text"):
 //   ALLOWED_ORIGIN      dirección del juego, p. ej. https://usuario.github.io (varias separadas por coma)
 //   AZURE_SPEECH_REGION región del recurso de voz, p. ej. eastus
-//   VOICE               opcional; por defecto es-CL-LorenzoNeural (otra opción: es-CL-CatalinaNeural)
+//   VOICE               opcional; voz de hombre, por defecto es-CL-LorenzoNeural
+//   VOICE_F             opcional; voz de mujer, por defecto es-CL-CatalinaNeural
 //   MODEL               opcional; por defecto claude-opus-5-5 (más barato y rápido: claude-haiku-5-5)
 
 const MODEL_DEFAULT = 'claude-opus-5-5';
 const VOICE_DEFAULT = 'es-CL-LorenzoNeural';
+const VOICE_F_DEFAULT = 'es-CL-CatalinaNeural';
 const PASOS = ['saludo', 'pedir', 'mas', 'chao'];
 
 const SCHEMA = {
@@ -69,7 +71,13 @@ async function chat(b, env) {
   const vendedor = clean(b.vendedor, 30) || 'Don Luis';
   const tienda = clean(b.tienda, 40) || 'Almacén La Esquina';
   const paso = PASOS.includes(b.paso) ? b.paso : 'saludo';
-  const productos = (Array.isArray(b.productos) ? b.productos : []).slice(0, 12).map(p => ({
+  const mujer = b.vgen === 'm';
+  const nina = b.nino && b.nino.genero === 'nina';
+  const edad = Math.max(3, Math.min(18, Math.round(+(b.nino && b.nino.edad) || 10)));
+  const g = (m, f) => (nina ? f : m);
+  const trato = clean(b.trato, 30);
+  const pregunta = clean(b.pregunta, 80);
+  const productos = (Array.isArray(b.productos) ? b.productos : []).slice(0, 20).map(p => ({
     id: clean(p.id, 20), nombre: clean(p.nombre, 40), precio: Math.max(0, Math.min(99999, Math.round(+p.precio || 0))),
   }));
   const apunta = b.apuntando && productos.find(p => p.id === clean(b.apuntando.id, 20));
@@ -77,7 +85,9 @@ async function chat(b, env) {
   const historial = (Array.isArray(b.historial) ? b.historial : []).slice(-10)
     .map(h => (h.who === 'v' ? vendedor : 'Niño') + ': ' + clean(h.text, 200)).join('\n');
 
-  const instruccionPaso = {
+  const instruccionPaso = pregunta && paso === 'mas'
+    ? `Le preguntaste "${pregunta}". Responde muy breve y amable a lo que contestó (por ejemplo "Ya, perfecto."), sin preguntar nada más. avanzar=true.`
+    : {
     saludo: 'El niño te acaba de saludar o responder. Salúdalo de vuelta con cariño y pregúntale qué va a llevar. avanzar=true.',
     pedir: `Identifica qué producto pide.${apunta ? ` Está señalando: ${apunta.nombre} (id ${apunta.id}); "eso" o "esto" es ese producto.` : ''} Si lo identificas, pon su id en "producto", confírmalo (por ejemplo "Ya, una leche.") y pregunta "¿Algo más?". Si pide algo que no tienes, di amablemente que no te queda y nombra dos productos que sí tienes. Si no se entiende, ofrece dos opciones.`,
     mas: `Ya lleva: ${llevando.map(p => p.nombre).join(', ') || 'nada aún'}. Preguntaste "¿Algo más?". Si pide otro producto de la lista${apunta ? ` (está señalando: ${apunta.nombre}, id ${apunta.id})` : ''}, pon su id en "producto", confírmalo (por ejemplo "Ya, un chicle.") y vuelve a preguntar "¿Algo más?", con avanzar=false.${llevando.length >= 5 ? ' Ya lleva el máximo de hoy: dile con cariño que con eso estamos listos, avanzar=true.' : ''} Si pide algo que no vendes, dile amablemente que no te queda, nombra uno o dos productos que sí tienes y pregunta si quiere algo más, avanzar=false. Si dice que no o que es todo, responde solo algo breve como "Ya, perfecto." con avanzar=true (el juego dirá el total).`
@@ -85,14 +95,14 @@ async function chat(b, env) {
     chao: 'El niño se está despidiendo. Despídete con cariño en pocas palabras. avanzar=true.',
   }[paso];
 
-  const system = `Eres "${vendedor}", el almacenero de "${tienda}", un almacén de barrio en Chile. Estás en una videollamada de práctica con un niño de 10 años que está aprendiendo a hacer compras con calma.
+  const system = `Eres "${vendedor}", ${mujer ? 'la almacenera' : 'el almacenero'} de "${tienda}", un negocio de barrio en Chile. Atiendes a ${g('un niño', 'una niña')} de ${edad} años que está practicando cómo hacer compras con calma. Actúa como en la vida real.
 Reglas:
-- Español de Chile, cálido, sencillo y sin garabatos. Máximo 18 palabras en "respuesta". Escribe los precios como "$1.200".
+- Español de Chile, cálido, sencillo y sin garabatos. Máximo 18 palabras en "respuesta". Escribe los precios como "$1.200".${trato ? ` Puedes llamar${g('lo', 'la')} "${trato}".` : ''}
 - Nunca presiones, nunca corrijas cómo habla, nunca digas que algo está mal. Si no entiendes, ofrece opciones amables.
 - No preguntes datos personales (nombre, colegio, dirección) y no hables de otros temas: solo la compra.
-- Si el niño dice que tiene vergüenza, miedo, que no sabe o que no quiere hablar: valida con calma ("Tranquilo, no hay apuro"), recuérdale que también puede señalar, y no avances. Nunca insistas.
+- Si el niño dice que tiene vergüenza, miedo, que no sabe o que no quiere hablar: valida con calma ("${g('Tranquilo', 'Tranquila')}, no hay apuro"), recuérdale que también puede señalar, y no avances. Nunca insistas.
 - Si dice algo fuera del tema, responde muy breve y con cariño, y vuelve a la compra. Si dice un garabato, no lo retes: sigue amable.
-- Nunca hables de su forma de hablar, de terapia ni de dificultades. Trátalo como a cualquier cliente del almacén.
+- Nunca hables de su forma de hablar, de terapia ni de dificultades. Trátalo como a cualquier cliente.
 - Entiende expresiones chilenas (luca = $1.000, al tiro, po, cachai). Si el texto viene del micrófono con errores, interpreta la intención más probable.
 - "producto" es el id de un producto de la lista, o null. "sugerencias" va vacío salvo que se indique otra cosa.`;
 
@@ -137,7 +147,7 @@ async function tts(b, env) {
   if (!env.AZURE_SPEECH_KEY || !env.AZURE_SPEECH_REGION) throw new Error('Falta configurar la voz');
   const texto = clean(b.texto, 400).replace(/&/g, 'y');
   if (!texto) throw new Error('Texto vacío');
-  const voice = clean(env.VOICE, 60) || VOICE_DEFAULT;
+  const voice = b.vgen === 'm' ? (clean(env.VOICE_F, 60) || VOICE_F_DEFAULT) : (clean(env.VOICE, 60) || VOICE_DEFAULT);
   const ssml = `<speak version="1.0" xml:lang="es-CL"><voice name="${voice}"><prosody rate="-8%">${texto}</prosody></voice></speak>`;
   const r = await fetch(`https://${env.AZURE_SPEECH_REGION}.tts.speech.microsoft.com/cognitiveservices/v1`, {
     method: 'POST',
